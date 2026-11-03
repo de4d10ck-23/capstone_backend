@@ -30,9 +30,10 @@ def local_day(value):
 
 def report_options(body, user, now=None):
     today = (now or datetime.now(timezone.utc)).astimezone(MANILA).date()
-    end = body.period_end or today
-    start = body.period_start or (end - timedelta(days=29))
-    if start > end or end > today or (end - start).days > 365:
+    mode = "latest" if (getattr(body, "report_mode", None) or "").strip().lower() == "latest" else "timeframe"
+    end = today if mode == "latest" else (body.period_end or today)
+    start = end if mode == "latest" else (body.period_start or (end - timedelta(days=29)))
+    if mode != "latest" and (start > end or end > today or (end - start).days > 365):
         raise ValueError("Choose a reporting period of up to 366 days, ending today or earlier.")
     scope = (body.barangay or "").strip()
     if user.get("role") == "barangay_official":
@@ -41,8 +42,8 @@ def report_options(body, user, now=None):
             raise ValueError("Your account needs an assigned barangay before generating reports.")
     elif scope.lower() in ("all", "all barangays", "city-wide", ""):
         scope = None
-    return {"title": body.title.strip() or f"Water Surveillance Report - {scope or 'Maasin City'}",
-            "barangay": scope, "period_start": start.isoformat(), "period_end": end.isoformat(),
+    return {"title": body.title.strip() or f"Water Examination Report - {scope or 'Maasin City'}",
+            "barangay": scope, "report_mode": mode, "period_start": start.isoformat(), "period_end": end.isoformat(),
             "include_forecasts": body.include_forecasts, "notes": body.notes.strip()}
 
 
@@ -129,6 +130,33 @@ def compile_snapshot(sources, logs, concerns, inspections, forecasts, options, u
     # One source/sample timestamp is one recorded check, even if its notes were edited later.
     samples = {(sid, log.get("sample_date"), log.get("sample_time")) for (sid, _), log in daily.items()
                if in_period(log.get("sample_date")) and log.get("bacteriological_exam") in ("passed", "failed")}
+    # Barangay Water Examination Result rows (CHU form):
+    # - 'latest': one row per registered source showing its latest recorded status/sample.
+    # - 'timeframe': one row per source sample collected within the selected timeframe.
+    by_id = {item["id"]: item for item in inventory}
+    if options.get("report_mode") == "latest":
+        examinations = [{
+            "source_id": item["id"], "name": item["name"], "barangay": item["barangay"],
+            "location": f"Brgy. {item['barangay']}, Maasin City" if item["barangay"] != "Not recorded" else "Not recorded",
+            "latitude": item["latitude"], "longitude": item["longitude"], "source_type": item["source_type"],
+            "sample_date": item["sample_date"], "sample_time": item["sample_time"],
+            "e_coli": item["e_coli"], "status": item["status"]} for item in inventory]
+    else:
+        examined = {}
+        for (sid, day), log in sorted(daily.items(), key=lambda pair: pair[0][1]):
+            if not in_period(log.get("sample_date")):
+                continue
+            source = by_id[sid]
+            status = STATUS.get(log.get("status"), log.get("status") or "unknown")
+            if status not in ("safe", "warning", "contaminated"):
+                status = "unknown"
+            examined[(sid, str(log.get("sample_date")), str(log.get("sample_time")))] = {
+                "source_id": sid, "name": source["name"], "barangay": source["barangay"],
+                "location": f"Brgy. {source['barangay']}, Maasin City" if source["barangay"] != "Not recorded" else "Not recorded",
+                "latitude": source["latitude"], "longitude": source["longitude"], "source_type": source["source_type"],
+                "sample_date": log.get("sample_date"), "sample_time": log.get("sample_time"),
+                "e_coli": log.get("e_coli"), "status": status}
+        examinations = sorted(examined.values(), key=lambda row: (row["barangay"], str(row["sample_date"]), str(row["sample_time"] or ""), row["name"]))
     def clean_description(text):
         import re
         return re.sub(r"\[(?:Attached )?Photo Proof:[^\]]*\]", "", text or "", flags=re.IGNORECASE).strip()
@@ -188,6 +216,8 @@ def compile_snapshot(sources, logs, concerns, inspections, forecasts, options, u
             "open_inspections": sum(item["status"] not in ("completed", "cancelled") for item in ticket_rows),
             "missing_history": missing_history},
         "barangays": [{"barangay": key, **dict(value)} for key, value in sorted(by_barangay.items())],
+        "timeframe_days": (date.fromisoformat(end) - date.fromisoformat(start)).days + 1,
+        "examinations": examinations,
         "sources": inventory, "changes": changes, "concerns": concern_rows, "inspections": ticket_rows,
         "follow_up": follow_up, "forecasts": outlook,
         "methodology": [
@@ -213,6 +243,67 @@ def snapshot_hash(snapshot):
     return hashlib.sha256(json.dumps(canonical(snapshot), sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
 
 
+SOURCE_TYPES = {"deep_well": "Deep Well", "spring": "Spring", "piped_water": "Piped Water (Faucet)",
+                "piped_tap": "Piped Water (Faucet)", "shallow_well": "Shallow Well",
+                "refilling_station": "Water Refilling Station", "unknown": "Not recorded"}
+STATUS_LABELS = {"safe": "Safe", "warning": "Warning", "contaminated": "Contaminated", "unknown": "Unknown"}
+EXAM_HEADERS = ["No.", "Name of HH/Spring/Source", "Location of Water Sample", "Coordinates", "Water Source Type",
+                "Date Sample Collected", "Time Sample Collected", "Result (E. coli)", "Status of Water Source"]
+
+
+def infer_source_type(name):
+    text = (name or "").lower()
+    if any(k in text for k in ("faucet", "tap", "piped")):
+        return "Piped Water (Faucet)"
+    if any(k in text for k in ("jetmatic", "deepwell", "deep well", "pump", "borehole")):
+        return "Deep Well"
+    if "shallow" in text:
+        return "Shallow Well"
+    if "refill" in text:
+        return "Water Refilling Station"
+    if any(k in text for k in ("spring", "tubod")):
+        return "Spring"
+    return "Not recorded"
+
+
+def source_type_label(value, name=""):
+    text = str(value or "").strip()
+    label = SOURCE_TYPES.get(text.lower(), text.replace("_", " ").title() if text else "Not recorded")
+    return infer_source_type(name) if label == "Not recorded" else label
+
+
+def e_coli_label(value):
+    return "Not tested" if value is None else ("(+) Positive" if value else "(-) Negative")
+
+
+def coordinates(lat, lng):
+    if lat is None or lng is None:
+        return "Not recorded"
+    return f"{float(lat):.6f}, {float(lng):.6f}"
+
+
+def time_label(value):
+    if not value:
+        return "Not recorded"
+    try:
+        return datetime.strptime(str(value)[:5], "%H:%M").strftime("%I:%M %p").lstrip("0")
+    except ValueError:
+        return str(value)
+
+
+def examination_rows(snapshot):
+    return [[index, r["name"], r["location"], coordinates(r["latitude"], r["longitude"]), source_type_label(r["source_type"], r["name"]),
+             r["sample_date"], time_label(r["sample_time"]), e_coli_label(r["e_coli"]), STATUS_LABELS.get(r["status"], "Unknown")]
+            for index, r in enumerate(snapshot.get("examinations") or [], start=1)]
+
+
+def timeframe_label(snapshot):
+    if snapshot.get("report_mode") == "latest":
+        return f"Latest recorded status per water source (as of {snapshot['period_end']})"
+    days = snapshot.get("timeframe_days") or (date.fromisoformat(snapshot["period_end"]) - date.fromisoformat(snapshot["period_start"])).days + 1
+    return f"Last {days} day{'s' if days != 1 else ''} ({snapshot['period_start']} to {snapshot['period_end']})"
+
+
 def tables(snapshot):
     s = snapshot["summary"]
     metrics = [("Registered sources at period end", s["sources"]), ("Recorded safe", s["source_status"].get("safe", 0)),
@@ -230,8 +321,8 @@ def tables(snapshot):
          [[status, s["concern_status"].get(status, 0), s["inspection_status"].get(status, 0)]
           for status in sorted(set(s["concern_status"]) | set(s["inspection_status"]))]),
         ("Follow-up register", ["Reference", "Source", "Reason", "Suggested follow-up"], [[r[k] for k in ("reference", "item", "reason", "action")] for r in snapshot["follow_up"]]),
-        ("Source inventory and recorded status", ["Source ID", "Source", "Barangay", "Type", "Status", "Effective day", "Sample date", "Sample time", "E. coli", "Notes", "Latitude", "Longitude"],
-         [[r[k] for k in ("id", "name", "barangay", "source_type", "status", "effective_date", "sample_date", "sample_time", "e_coli", "notes", "latitude", "longitude")] for r in snapshot["sources"]]),
+        ("Source inventory and recorded status", ["Source ID", "Source", "Barangay", "Water Source Type", "Status", "Effective day", "Sample date", "Sample time", "E. coli", "Notes", "Latitude", "Longitude"],
+         [[r["id"], r["name"], r["barangay"], source_type_label(r["source_type"]), STATUS_LABELS.get(r["status"], r["status"])] + [r[k] for k in ("effective_date", "sample_date", "sample_time", "e_coli", "notes", "latitude", "longitude")] for r in snapshot["sources"]]),
         ("New sources registered in period", ["Source ID", "Source", "Barangay", "Registered at"], [[r[k] for k in ("id", "name", "barangay", "registered_at")] for r in snapshot["sources"] if r["added_in_period"]]),
         ("Recorded status updates in period", ["Source ID", "Source", "Effective day", "Status", "Sample date", "Sample time", "E. coli", "Notes"], [[r[k] for k in ("source_id", "source", "effective_date", "status", "sample_date", "sample_time", "e_coli", "notes")] for r in snapshot["changes"]]),
         ("Concerns submitted in period - status at generation", ["Reference", "Title", "Category", "Barangay", "Submitted at", "Status", "Description", "Resolution"], [[r[k] for k in ("id", "title", "category", "barangay", "submitted_at", "status", "description", "resolution")] for r in snapshot["concerns"]]),
@@ -263,24 +354,44 @@ def review_rows(report):
 def render_html(snapshot, report_id="Preview", digest=None, review=None):
     esc = lambda value: html.escape(display(value), quote=True)
     parts = ["<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>",
-        "<title>WaterWatch Surveillance Report</title><style>body{font:12px/1.55 Arial,sans-serif;color:#17263e;max-width:1200px;margin:32px auto;padding:0 20px}header{border-bottom:3px solid #153f75;padding-bottom:20px}h1{font-size:25px;margin:8px 0}h2{font-size:17px;margin:28px 0 10px}p{white-space:pre-wrap}table{width:100%;border-collapse:collapse;font-size:10px;table-layout:auto}th,td{padding:7px;border:1px solid #d7e0ea;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#edf3f9}tr:nth-child(even){background:#f8fafc}thead{display:table-header-group}small{color:#53647b}.notes{padding:12px;background:#f0f5fb}footer{margin-top:30px;border-top:1px solid #ccd7e4;padding-top:10px;overflow-wrap:anywhere}@media print{@page{size:A4 landscape;margin:12mm}body{margin:0;padding:0;font-size:10px}h2{break-after:avoid}tr{break-inside:avoid}table{font-size:8px}header{margin-bottom:16px}}</style></head><body><header><strong>WaterWatch · Maasin City · City Health Unit</strong>",
-        f"<h1>{esc(snapshot['title'])}</h1><p>Scope: {esc(snapshot['barangay'] or 'All barangays')}<br>Reporting period: {esc(snapshot['period_start'])} to {esc(snapshot['period_end'])} (Philippine time)<br>Generated: {esc(snapshot['generated_at'])}<br>Prepared by: {esc(snapshot['prepared_by'])} · {esc(snapshot['prepared_by_role'])}<br>Report reference: {esc(report_id)}</p></header>"]
+        "<title>Barangay Water Examination Result</title><style>body{font:12px/1.55 'Times New Roman',serif;color:#000;max-width:1200px;margin:32px auto;padding:0 20px}p{white-space:pre-wrap}table{width:100%;border-collapse:collapse;font-size:11px;table-layout:auto}th,td{border:1px solid #000;padding:4px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#fff;text-align:center;vertical-align:middle}thead{display:table-header-group}footer{margin-top:30px;border-top:1px solid #ccd7e4;padding-top:10px;font-family:Arial,sans-serif;font-size:10px;color:#53647b;overflow-wrap:anywhere}"
+        ".letterhead{text-align:center;line-height:1.3}.letterhead .sm{font-size:10px}.letterhead .md{font-size:13px}.letterhead .lg{font-size:15px;font-weight:bold}.form h1{text-align:center;font-size:18px;margin:22px 0 0;letter-spacing:.5px}.form .sub{text-align:center;margin:0 0 16px;font-weight:bold;font-size:11px}"
+        ".meta{display:flex;justify-content:space-between;gap:24px;font-weight:bold;font-size:12px;margin-bottom:10px}.meta p{margin:0;white-space:normal}.c{text-align:center}"
+        ".pos{color:#c00;font-weight:bold}.neg{font-weight:bold}.st-safe{color:#0a6b2d;font-weight:bold}.st-warning{color:#a15c00;font-weight:bold}.st-contaminated{color:#c00;font-weight:bold}.form h3{font-size:12px;margin:18px 0 4px}.form .method{font-size:11px;text-align:justify;white-space:normal}.form ol{font-size:11px;margin:0}"
+        ".signs{display:flex;justify-content:space-between;margin-top:36px;font-size:12px}.signs div{min-width:260px}.signs .line{margin-top:34px;border-top:1px solid #000;padding-top:2px;font-weight:bold;text-transform:uppercase}"
+        "@media print{@page{size:A4 landscape;margin:12mm}body{margin:0;padding:0;font-size:10px}tr{break-inside:avoid}table{font-size:10px}}</style></head><body>"]
+    scope = snapshot["barangay"]
+    exam = examination_rows(snapshot)
+    dates = sorted(str(r["sample_date"]) for r in snapshot.get("examinations") or [] if r.get("sample_date"))
+    empty_msg = "No registered water sources found." if snapshot.get("report_mode") == "latest" else "No water samples were collected within the selected timeframe."
+    collected = (dates[0] if dates[0] == dates[-1] else f"{dates[0]} to {dates[-1]}") if dates else "No sample date recorded"
+    parts.append("<section class='form'><div class='letterhead'><div class='sm'>Republic of the Philippines</div><div class='md'>Province of Southern Leyte</div>"
+        "<div class='lg'>Office of the City Health Office</div><div class='md'>City Health Unit - I</div><div class='lg'>Urban Health Center, Barangay Combado, Maasin City, Southern Leyte</div></div>"
+        "<h1>BARANGAY WATER EXAMINATION RESULT</h1><p class='sub'>(Using AquaCHROM ECC)</p>"
+        f"<div class='meta'><div><p>Name of Barangay: {esc(scope or 'All barangays (City-wide)')}</p><p>Address: {esc((scope + ', ' if scope else '') + 'Maasin City, Southern Leyte')}</p>"
+        f"<p>Report Coverage: {esc(timeframe_label(snapshot))}</p><p>Date Samples Collected: {esc(collected)}</p></div>"
+        f"<div><p>Water Sampling Team:</p><p>1. {esc(snapshot['prepared_by'])}, Sanitation Inspector</p><p>Report reference: {esc(report_id)}</p></div></div>")
+    parts.append("<table><thead><tr>" + "".join(f"<th>{esc(value)}</th>" for value in EXAM_HEADERS) + "</tr></thead><tbody>")
+    if not exam:
+        parts.append(f"<tr><td colspan='{len(EXAM_HEADERS)}' class='c'>{esc(empty_msg)}</td></tr>")
+    for row, record in zip(exam, snapshot.get("examinations") or []):
+        e_class = "" if record["e_coli"] is None else ("pos" if record["e_coli"] else "neg")
+        cells = [f"<td class='c'>{esc(row[0])}</td>"] + [f"<td>{esc(v)}</td>" for v in row[1:5]] + [f"<td class='c'>{esc(v)}</td>" for v in row[5:7]]
+        cells += [f"<td class='c {e_class}'>{esc(row[7])}</td>", f"<td class='c st-{esc(record['status'])}'>{esc(row[8])}</td>"]
+        parts.append("<tr>" + "".join(cells) + "</tr>")
+    status_counts = Counter(r["status"] for r in snapshot.get("examinations") or [])
+    parts.append("</tbody></table>"
+        f"<p style='font-size:11px;margin-top:6px'>Total rows: {len(exam)} · Safe: {status_counts['safe']} · Warning: {status_counts['warning']} · Contaminated: {status_counts['contaminated']} · Unknown: {status_counts['unknown']}</p>"
+        "<h3>WATER EXAMINATION METHOD USED:</h3><p class='method'>Chromagar Water Testing method uses chromogenic culture media to detect, differentiate, and enumerate specific bacteria, such as E. coli and Coliforms, in a single easy-to-read step by producing distinctively colored colonies. This approach reduces the need for traditional, multi-step confirmatory tests.</p>"
+        "<h3>REMARKS:</h3><ol><li>Status of Water Source reflects the recorded safety status (Safe / Warning / Contaminated).</li>"
+        "<li>This Water Examination Result is for Screening and Monitoring purposes only.</li><li>MTFT (Bacti Exam) should be done by DOH accredited laboratory for confirmation.</li></ol>")
     if snapshot["notes"]:
-        parts.append(f"<h2>Inspector commentary</h2><p class='notes'>{esc(snapshot['notes'])}</p>")
-    for title, headers, rows in tables(snapshot):
-        parts.append(f"<h2>{esc(title)}</h2>")
-        if not rows:
-            parts.append("<p>No matching records.</p>")
-            continue
-        parts.append("<table><thead><tr>" + "".join(f"<th>{esc(value)}</th>" for value in headers) + "</tr></thead><tbody>")
-        parts.extend("<tr>" + "".join(f"<td>{esc(value)}</td>" for value in row) + "</tr>" for row in rows)
-        parts.append("</tbody></table>")
-    if review:
-        parts.append("<h2>CHU doctor review record</h2><p>Review progress is recorded separately from the archived data snapshot. Done records completion of document review.</p><table><tbody>")
-        parts.extend(f"<tr><th>{esc(label)}</th><td>{esc(value)}</td></tr>" for label, value in review_rows(review))
-        parts.append("</tbody></table>")
-    parts.append("<h2>Methods and data limitations</h2><ul>" + "".join(f"<li>{esc(item)}</li>" for item in snapshot["methodology"]) + "</ul>")
-    parts.append(f"<footer>Archived operational summary · Schema version {snapshot['schema_version']}<br>Data snapshot SHA-256: {esc(digest or snapshot_hash(snapshot))}<br>Prepared by: ____________________ &nbsp; Reviewed by: ____________________ &nbsp; Date: __________</footer></body></html>")
+        parts.append(f"<h3>INSPECTOR COMMENTARY:</h3><p class='method'>{esc(snapshot['notes'])}</p>")
+    if review and review.get("review_notes"):
+        parts.append(f"<h3>CHU DOCTOR REVIEW NOTES:</h3><p class='method'>{esc(review.get('review_notes'))}</p>")
+    parts.append(f"<div class='signs'><div>Prepared by:<div class='line'>{esc(snapshot['prepared_by'])}</div>Sanitation Inspector</div>"
+        f"<div>Noted by:<div class='line'>{esc((review or {}).get('reviewed_by_name') or ' ')}</div>City Health Officer</div></div></section>")
+    parts.append(f"<footer>Generated: {esc(snapshot['generated_at'])} · Schema version {snapshot['schema_version']} · Data snapshot SHA-256: {esc(digest or snapshot_hash(snapshot))}</footer></body></html>")
     return "".join(parts)
 
 
@@ -296,25 +407,20 @@ def render_csv(snapshot, report_id, digest, review=None):
                 text = "'" + text
             cells.append(text)
         writer.writerow(cells)
-    for values in [("WaterWatch report", snapshot["title"]), ("Reference", report_id), ("Scope", snapshot["barangay"] or "All barangays"),
-                   ("Period start", snapshot["period_start"]), ("Period end", snapshot["period_end"]), ("Generated at", snapshot["generated_at"]),
+    for values in [("Barangay Water Examination Result", snapshot["title"]), ("Reference", report_id),
+                   ("Name of Barangay", snapshot["barangay"] or "All barangays (City-wide)"),
+                   ("Report Coverage", timeframe_label(snapshot)), ("Generated at", snapshot["generated_at"]),
                    ("Prepared by", snapshot["prepared_by"]), ("SHA-256", digest), ("Inspector commentary", snapshot["notes"])]:
         row(values)
-    for title, headers, rows in tables(snapshot):
-        writer.writerow([])
-        row([title])
-        row(headers)
-        for values in rows:
-            row(values)
-        if not rows:
-            row(["No matching records"])
     writer.writerow([])
-    row(["Methods and data limitations"])
-    for item in snapshot["methodology"]:
-        row([item])
+    row(EXAM_HEADERS)
+    exam = examination_rows(snapshot)
+    for values in exam:
+        row(values)
+    if not exam:
+        row(["No matching water examination records"])
     if review:
         writer.writerow([])
-        row(["CHU doctor review record - separate from archived data snapshot"])
         for values in review_rows(review):
             row(values)
     return "\ufeff" + output.getvalue()

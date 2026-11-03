@@ -10,6 +10,7 @@ class ReportGenerate(BaseModel):
     barangay: Optional[str] = None
     period_start: Optional[date] = None
     period_end: Optional[date] = None
+    report_mode: Optional[str] = "timeframe"
     include_forecasts: bool = False
     notes: str = Field("", max_length=5000)
     description: Optional[str] = None

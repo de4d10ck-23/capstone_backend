@@ -11,20 +11,20 @@
     },
     "user_id": "ea2c770c-1bdd-4b32-bf62-478dbd49cbe7",
     "barangay": "hantag",
-    "updated_at": "2026-10-31T16:36:44.568599"
+    "updated_at": "2026-11-04T01:05:36.969206"
   },
-  "https://fcm.googleapis.com/fcm/send/d8uwBloijF8:APA91bEP36Rvj3nky_PLQrXqiemRrM4pQXGGyD1h8DUNIyFU6qKXApY7hFfCrmtOYuzxfoqsrYMu7HVNO0mh75QQnHEzIHgrtmbW8N9r88HhORAGuVbmt32u-R_8lStA_SCptJhla9f_": {
-    "endpoint": "https://fcm.googleapis.com/fcm/send/d8uwBloijF8:APA91bEP36Rvj3nky_PLQrXqiemRrM4pQXGGyD1h8DUNIyFU6qKXApY7hFfCrmtOYuzxfoqsrYMu7HVNO0mh75QQnHEzIHgrtmbW8N9r88HhORAGuVbmt32u-R_8lStA_SCptJhla9f_",
+  "https://fcm.googleapis.com/fcm/send/eFimYD9wwWU:APA91bHjHstex3k3IMlwrocBU0e4XCOaEn0Kj8uZoEErji-BgPcz8ilfl0FEgw-Akj8NSLo3v1JPSsYBCzGNkDJAtvwQr_Xp1pLlC7snjjudUWKIHt6VwQ_8m08ceQqEycBFty6iXrPh": {
+    "endpoint": "https://fcm.googleapis.com/fcm/send/eFimYD9wwWU:APA91bHjHstex3k3IMlwrocBU0e4XCOaEn0Kj8uZoEErji-BgPcz8ilfl0FEgw-Akj8NSLo3v1JPSsYBCzGNkDJAtvwQr_Xp1pLlC7snjjudUWKIHt6VwQ_8m08ceQqEycBFty6iXrPh",
     "subscription": {
-      "endpoint": "https://fcm.googleapis.com/fcm/send/d8uwBloijF8:APA91bEP36Rvj3nky_PLQrXqiemRrM4pQXGGyD1h8DUNIyFU6qKXApY7hFfCrmtOYuzxfoqsrYMu7HVNO0mh75QQnHEzIHgrtmbW8N9r88HhORAGuVbmt32u-R_8lStA_SCptJhla9f_",
+      "endpoint": "https://fcm.googleapis.com/fcm/send/eFimYD9wwWU:APA91bHjHstex3k3IMlwrocBU0e4XCOaEn0Kj8uZoEErji-BgPcz8ilfl0FEgw-Akj8NSLo3v1JPSsYBCzGNkDJAtvwQr_Xp1pLlC7snjjudUWKIHt6VwQ_8m08ceQqEycBFty6iXrPh",
       "expirationTime": null,
       "keys": {
-        "p256dh": "BI5WxN42nvSJMgPfO2hBgWlORaQCHx34JkoowIXJ92Y_XiuDeoe-4Gu73EQGe2p0e9K3xwspppb5EPoEQXXhqo8",
-        "auth": "w5xy_FhQs4h3YvtYaYiJIw"
+        "p256dh": "BATPaAe9KIgrC_HMG9Vlu_7AS8dVYCVEeDW2ylTIyZ3HEVTA4qnk-Nd32y2_6VlnDrHBpy_C1BJxqQbkOlqu8pI",
+        "auth": "eydEakS9zBoFJlZMbsU_5Q"
       }
     },
-    "user_id": "409d68d6-3736-4b57-a400-ea6e5311d4c0",
+    "user_id": "edbceaad-9fec-4c17-9cfb-e4a6893bd776",
     "barangay": "combado",
-    "updated_at": "2026-10-31T16:33:23.652928"
+    "updated_at": "2026-11-04T01:07:39.565117"
   }
 }
