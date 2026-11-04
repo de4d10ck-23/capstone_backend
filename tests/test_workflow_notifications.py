@@ -40,6 +40,10 @@ class WorkflowNotificationTests(unittest.TestCase):
         self.assertFalse(visible(dict(type='report_status'), dict(id='owner', role='resident')))
         self.assertFalse(visible(dict(target_roles=['city_health_officer']), dict(role='resident')))
         self.assertTrue(visible(dict(target_roles=['city_health_officer']), dict(role='city_health_officer')))
+        # Creator can always view their broadcast notice
+        self.assertTrue(visible(dict(created_by='official1', target_roles=['resident'], type='warning'), dict(id='official1', role='barangay_official')))
+        # Barangay officials can view public advisories issued to residents
+        self.assertTrue(visible(dict(target_roles=['resident'], type='warning'), dict(id='official2', role='barangay_official')))
 
     def test_push_failure_does_not_fail_saved_report(self):
         push = AsyncMock(side_effect=RuntimeError('offline'))

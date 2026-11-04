@@ -84,8 +84,17 @@ def notification_visible_to(row, user):
         return bool(user and str(target) == str(user.get("id")))
     if row.get("type") == "report_status":
         return False
+    # If the current user created this broadcast notification, they can always view it in their feed
+    if user and row.get("created_by") and str(row.get("created_by")) == str(user.get("id")):
+        return True
     roles = row.get("target_roles") or []
-    return not roles or (user is not None and user.get("role") in roles)
+    if not roles or (user is not None and user.get("role") in roles):
+        return True
+    # Staff and barangay officials can view public advisories issued to residents
+    if user and user.get("role") in ("admin", "barangay_official", "sanitization_inspector", "city_health_officer"):
+        if "resident" in roles and row.get("type") in ("warning", "critical", "info", "safe"):
+            return True
+    return False
 
 
 def _visible_notifications(current_user, barangay=None):

@@ -1,5 +1,31 @@
 [
   {
+    "ran_at": "2026-11-04T18:15:35.670771+00:00",
+    "triggered_by": "startup_scheduler",
+    "evaluated": 119,
+    "contaminated": 0,
+    "warning": 78,
+    "newly_alerted_stations": 0,
+    "suppressed_duplicates": 0,
+    "notifications": 0,
+    "push_sent": 0,
+    "push_failed": 0,
+    "error": null
+  },
+  {
+    "ran_at": "2026-11-04T17:55:24.795800+00:00",
+    "triggered_by": "startup_scheduler",
+    "evaluated": 119,
+    "contaminated": 0,
+    "warning": 78,
+    "newly_alerted_stations": 0,
+    "suppressed_duplicates": 0,
+    "notifications": 0,
+    "push_sent": 0,
+    "push_failed": 0,
+    "error": null
+  },
+  {
     "ran_at": "2026-11-03T17:07:48.496941+00:00",
     "triggered_by": "scheduled_cron",
     "evaluated": 120,
@@ -229,32 +255,6 @@
     "newly_alerted_stations": 0,
     "suppressed_duplicates": 1,
     "notifications": 4,
-    "push_sent": 0,
-    "push_failed": 0,
-    "error": null
-  },
-  {
-    "ran_at": "2026-10-30T11:27:11.548028+00:00",
-    "triggered_by": "scheduled_cron",
-    "evaluated": 121,
-    "contaminated": 21,
-    "warning": 70,
-    "newly_alerted_stations": 0,
-    "suppressed_duplicates": 1,
-    "notifications": 2,
-    "push_sent": 0,
-    "push_failed": 0,
-    "error": null
-  },
-  {
-    "ran_at": "2026-10-30T10:27:13.620911+00:00",
-    "triggered_by": "scheduled_cron",
-    "evaluated": 121,
-    "contaminated": 21,
-    "warning": 70,
-    "newly_alerted_stations": 0,
-    "suppressed_duplicates": 1,
-    "notifications": 2,
     "push_sent": 0,
     "push_failed": 0,
     "error": null
