@@ -1,0 +1,14 @@
+All confirmed current sources: bacteriological status RF
+Local: 99 eligible, 83 training, 16 test.
+External: 0 eligible training records. Classes: {}
+Test dates: ['2026-01-26', '2026-01-26']. Classes: {'safe_passed': 8, 'contaminated_failed': 8}
+
+local_only: accuracy=50.00%, recall=0.00%, specificity=100.00%, balanced accuracy=50.00%; TN=8, FP=0, FN=8, TP=0; threshold=0.3, external weight=0
+
+All confirmed current records retained; target is recorded bacteriological status, not E. coli detection specifically.
+Shared trainer target_ecoli column denotes the generic response here: use target_status/current_status for interpretation.
+No external records used in this arm because broader PASSED/FAILED cannot be equated to E. coli absence/presence.
+Weather-only retrospective experiment, not a safety certification or operational forecast validation.
+Small clustered test set drawn from previously inspected data; further prospective evaluation needed.
+Current source snapshot rechecked against supporting spreadsheets, not signed laboratory reports or a fresh live DB query.
+Hyperparameters and threshold chosen on local forward validation; production model and database unchanged.

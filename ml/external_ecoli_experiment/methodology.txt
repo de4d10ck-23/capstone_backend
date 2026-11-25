@@ -1,0 +1,66 @@
+Purpose
+Compare a local-only Random Forest with a Random Forest supplemented by real
+external E. coli observations. This is an offline experiment, not a replacement
+for the application's broader bacteriological passed/failed model.
+
+External source
+Mhango E (2025). postfloodintervention: USAID Flood Response Post Intervention
+Survey Data. DOI: 10.5281/zenodo.15837460. CC BY 4.0.
+https://openwashdata.github.io/postfloodintervention/
+Pinned Git revision: c8921c2656f8ccd7b3323b50318985a975f7d8c2
+The original CSV and license are preserved beside this file. Local transformations
+are implemented in ../train_external_ecoli.py, not in the original CSV.
+
+Outcome
+External: numeric E. coli MPN/100 mL > 0 is detected; reported zero is not detected.
+Local: explicit POSITIVE/NEGATIVE E. coli spreadsheet entries on the same sampling
+date, restricted to records passing the existing source consistency audit.
+Unknown, conflicting, missing-date, and coliform-only evidence is excluded.
+This changes the experimental endpoint to E. coli detection. Neither class is an
+overall certification of water safety. Test methods/detection limits may differ.
+
+Predictors
+Open-Meteo ERA5 historical precipitation for the two complete days before sampling,
+and previous-day mean air temperature and relative humidity. Local weather uses
+Asia/Manila; external weather uses Africa/Blantyre. Source water temperature is
+not substituted for air temperature. No lab outcomes, country identifiers,
+sample-day weather, or manually assigned hazard weights are predictors.
+Sampling dates use DD/MM/YYYY as explicitly specified in the publisher's R code.
+No missing weather values or labels are invented.
+
+Eligibility
+External records require a collection-point sample, numeric nonnegative E. coli,
+valid coordinates, a waterpoint ID, and a valid sampling date. Conflicting
+station-day outcomes are excluded; identical station-day labels are deduplicated.
+Repeated observations at different dates are retained as related observations,
+not described as independent water sources. Row exclusions are exported.
+
+Evaluation protocol
+Use the same chronological local split for both arms. Select the whole-date
+boundary closest to 20 percent test rows without using labels. Tune only on
+expanding local training-date folds. Historical external records precede every
+local training/validation date and are included only in the combined arm.
+RF candidates: 200 trees; depth 3 or 6; minimum leaf 3; no class weighting or
+balanced class weighting; random seed 42. Combined candidates give each external
+row weight 0.25 or 1 relative to a local row. Threshold candidates: 0.3 through
+0.7 in increments of 0.1. Select by pooled local forward-validation balanced
+accuracy, breaking ties by detected-class recall. Both arm selections are locked
+before scoring the identical local test set. Export all validation trials.
+
+Interpretation limits
+Malawi post-flood intervention observations may not transfer to Maasin.
+The local dataset is small and clustered by date, and has been examined in prior
+experiments. This is exploratory evaluation, not an untouched prospective trial.
+Source spreadsheet matching does not authenticate signed laboratory reports.
+Report all confusion-matrix cells; a high overall accuracy can conceal missed
+positive results. Report test class counts and date range beside percentages.
+Undefined precision is stored as zero by the existing metric helper; interpret
+it as undefined when a model makes no positive predictions.
+Hazards and source types are omitted because comparable features are unavailable.
+The joblib artifacts are marked experimental_only and production_compatible=False.
+The experiment does not alter database records or application model files.
+
+Reproduce from New/backend
+python ml/train_external_ecoli.py --fetch
+For an offline rerun after downloads: python ml/train_external_ecoli.py
+python -m unittest tests.test_external_ecoli tests.test_observed_weather_dataset tests.test_observed_training

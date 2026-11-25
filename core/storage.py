@@ -1,6 +1,14 @@
+import re
+import unicodedata
 import uuid
 from core.database import get_supabase
 from core.config import settings
+
+
+def _sanitize_storage_filename(filename: str) -> str:
+    ascii_str = unicodedata.normalize("NFKD", filename or "image.jpg").encode("ascii", "ignore").decode("ascii")
+    cleaned = re.sub(r"[^A-Za-z0-9_.-]+", "_", ascii_str).strip("_.")
+    return cleaned or "image.jpg"
 
 
 async def upload_to_supabase(file_bytes: bytes, filename: str, content_type: str) -> str:
@@ -9,7 +17,8 @@ async def upload_to_supabase(file_bytes: bytes, filename: str, content_type: str
     bucket = settings.SUPABASE_STORAGE_BUCKET
 
     # Generate a unique path to avoid collisions
-    unique_name = f"{uuid.uuid4().hex}_{filename}"
+    safe_name = _sanitize_storage_filename(filename)
+    unique_name = f"{uuid.uuid4().hex}_{safe_name}"
     path = f"water-locations/{unique_name}"
 
     # Upload the file

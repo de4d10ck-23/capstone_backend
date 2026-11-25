@@ -15,8 +15,9 @@ router = APIRouter(prefix="/api/auth", tags=["Auth"])
 
 
 @router.post("/login")
-async def login(body: LoginRequest):
+async def login(body: LoginRequest, request: Request):
     """Authenticate user with username + password. Returns JWT."""
+    request.state.audit_attempted_username = body.username[:100]
     sb = get_supabase()
 
     result = sb.table("users").select("*").eq("username", body.username).execute()
@@ -29,6 +30,8 @@ async def login(body: LoginRequest):
     # Check password
     if not verify_password(body.password, user["password_hash"]):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Wrong password")
+
+    request.state.audit_actor = user
 
     # Check active
     if not user.get("is_active", False):
@@ -154,3 +157,9 @@ async def update_resident_profile(
         raise HTTPException(status_code=404, detail="Account not found")
     safe_user = {k: v for k, v in result.data[0].items() if k != "password_hash"}
     return {"success": True, "user": safe_user}
+
+
+@router.post("/logout")
+async def logout(current_user: Annotated[dict, Depends(get_current_user)]):
+    """Record client sign-out. Client discards its bearer token."""
+    return {"success": True}

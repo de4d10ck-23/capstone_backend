@@ -74,3 +74,6 @@ Thumbs.db
 # Logs
 *.log
 logs/
+
+# Private audit retry queue (configure persistent storage in production)
+data/audit_outbox.sqlite3*

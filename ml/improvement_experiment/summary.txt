@@ -1,0 +1,19 @@
+HISTORICAL RESULTS - PRE-CLEANUP
+Historical results from before removal of confirmed development sources on 2026-11-22. Not valid evaluation of the cleaned dataset. Existing trained model weights were not retrained by deleting rows.
+
+Exploratory Random Forest improvement experiment
+Maximum grouped out-of-fold F2 subject to precision >= 0.85 and specificity >= 0.50; ties by accuracy then precision.
+Scenario-generated weather and labels; not real-world forecast validation.
+Historical test results were previously inspected; comparison is exploratory.
+Station holdout reuses the existing dataset; it is not a new prospective test.
+Validation scores select the candidate and are not unbiased final estimates.
+Production combines RF probabilities with hazard adjustments and different thresholds; this experiment does not validate that combined system.
+
+historical_split:
+  baseline: accuracy=79.17%, precision=93.98%, recall=75.73%, TN=36, FP=5, FN=25, TP=78
+  candidate: accuracy=81.94%, precision=86.67%, recall=88.35%, TN=27, FP=14, FN=12, TP=91
+  Selected threshold: 0.500
+station_holdout:
+  baseline: accuracy=78.47%, precision=92.68%, recall=75.25%, TN=37, FP=6, FN=25, TP=76
+  candidate: accuracy=78.47%, precision=85.00%, recall=84.16%, TN=28, FP=15, FN=16, TP=85
+  Selected threshold: 0.625

@@ -1,0 +1,25 @@
+{
+  "source_url": "https://raw.githubusercontent.com/openwashdata/postfloodintervention/c8921c2656f8ccd7b3323b50318985a975f7d8c2/inst/extdata/postfloodintervention.csv",
+  "revision": "c8921c2656f8ccd7b3323b50318985a975f7d8c2",
+  "citation": "Mhango E (2025), postfloodintervention, doi:10.5281/zenodo.15837460",
+  "license": "CC BY 4.0",
+  "raw_sha256": "54e55d0edc0609f1efcc93416068c8f61e721735ca475edf81c4851176ea9f99",
+  "external_raw_rows": 257,
+  "external_eligible_rows": 254,
+  "external_class_counts": {
+    "0": 244,
+    "1": 10
+  },
+  "external_exclusions": {
+    "": 254,
+    "missing/invalid date, ID, coordinates, result or collection-point type": 3
+  },
+  "local_rows": 81,
+  "local_excluded_rows": 18,
+  "local_input_sha256": {
+    "water_tests_with_weather.csv": "566854a24e6b4b0d76158ad1389d44e69aae2fcad81be76f9f92ec17c736211e",
+    "source_record_audit.csv": "c540e00d052384f6e8882143e75d7bb3d22fbec9d43090184eb8d7afd9e591e6"
+  },
+  "date_convention": "DD/MM/YYYY, explicitly specified by publisher processing code",
+  "target": "E. coli detected (1) versus not detected/reported zero (0), not overall potability"
+}

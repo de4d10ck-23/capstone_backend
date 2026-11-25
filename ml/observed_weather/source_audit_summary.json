@@ -1,0 +1,9 @@
+{
+  "source_rows_with_decimal_coordinates": 141,
+  "records": 99,
+  "counts": {
+    "date_and_test_indicator_consistent": 89,
+    "sample_date_not_in_source": 10
+  },
+  "caveat": "Location/date/test-indicator consistency is supporting evidence, not verification of signed laboratory reports. Names disambiguate colocated sources; nearest coordinates break non-exact-name ties. No database records corrected."
+}

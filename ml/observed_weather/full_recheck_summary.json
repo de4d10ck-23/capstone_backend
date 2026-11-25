@@ -1,0 +1,24 @@
+{
+  "current_sources": 120,
+  "current_status_counts": {
+    "safe": 36,
+    "contaminated": 63,
+    "unknown": 21
+  },
+  "current_findings": {
+    "current_status_and_date_supported": 99,
+    "unknown_but_source_has_test_indicator": 7,
+    "unknown_without_matching_dated_result": 14
+  },
+  "history_audit": {
+    "source_rows_with_decimal_coordinates": 141,
+    "records": 99,
+    "counts": {
+      "date_and_test_indicator_consistent": 89,
+      "sample_date_not_in_source": 10
+    },
+    "caveat": "Location/date/test-indicator consistency is supporting evidence, not verification of signed laboratory reports. Names disambiguate colocated sources; nearest coordinates break non-exact-name ties. No database records corrected."
+  },
+  "correction": "Prior 69/31 audit superseded: comma-free dates and decimal Excel serial dates were parsed incorrectly.",
+  "limitation": "Supporting spreadsheet consistency only; no database status or sampling date has been changed."
+}

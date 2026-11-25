@@ -1,0 +1,17 @@
+External E. coli RF experiment
+Local: 81 eligible, 62 training, 19 test.
+External: 254 eligible training records. Classes: {0: 244, 1: 10}
+Test dates: ['2026-01-19', '2026-01-26']. Classes: {'not_detected': 9, 'detected': 10}
+
+local_only: accuracy=63.16%, recall=60.00%, specificity=66.67%, balanced accuracy=63.33%; TN=6, FP=3, FN=4, TP=6; threshold=0.4, external weight=0
+local_plus_external: accuracy=47.37%, recall=0.00%, specificity=100.00%, balanced accuracy=50.00%; TN=9, FP=0, FN=10, TP=0; threshold=0.7, external weight=0.25
+
+Experimental E. coli detection model; not the application broader passed/failed target or a safety probability.
+Local supporting spreadsheets are not signed laboratory reports; missing E. coli/date evidence excluded.
+External field E. coli estimates and local qualitative results may differ in method and detection limit.
+Malawi post-flood intervention population differs from Maasin; source types are not harmonized.
+Only prior-day air temperature/humidity and prior 1/2-day rainfall used; no hazard weights or lab predictors.
+Weather is ERA5 reanalysis in each country local timezone, not an archived operational forecast.
+Small date-clustered local evaluation; these local data have appeared in prior experiments, so this is not a pristine final test.
+Hyperparameters and external row weight selected on local forward validation, not test scores.
+Production model and database unchanged. Further prospective local testing is needed.

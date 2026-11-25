@@ -1,0 +1,25 @@
+SUPERSEDED DATA AUDIT: This experiment used the earlier 69-record subset. The corrected spreadsheet audit supports 88 of 100 history records; 12 have date discrepancies. These saved model scores have NOT been recomputed and do not describe the corrected subset.
+
+Observed-weather training experiment
+Source-supported records: 69; records pending review: 31.
+Train: 55 records, 2025-11-26 through 2026-01-19.
+Test: 14 records, 2026-01-26 through 2026-01-26 (1 sampling date(s)).
+Test labels: {'passed': 8, 'failed': 6}
+Highest pooled forward-validation balanced accuracy, then contaminated recall; no test-based selection.
+Selected before test evaluation: Random forest depth=3 weight=None
+
+Majority baseline: accuracy=42.86%, precision=42.86%, recall=100.00%, balanced accuracy=50.00%; TN=0, FP=8, FN=0, TP=6; threshold=0.5
+Logistic regression: accuracy=50.00%, precision=42.86%, recall=50.00%, balanced accuracy=50.00%; TN=4, FP=4, FN=3, TP=3; threshold=0.5
+Decision tree: accuracy=42.86%, precision=42.86%, recall=100.00%, balanced accuracy=50.00%; TN=0, FP=8, FN=0, TP=6; threshold=0.3
+Random forest depth=3 weight=None: accuracy=57.14%, precision=0.00%, recall=0.00%, balanced accuracy=50.00%; TN=8, FP=0, FN=6, TP=0; threshold=0.5
+Random forest depth=3 weight=balanced: accuracy=57.14%, precision=0.00%, recall=0.00%, balanced accuracy=50.00%; TN=8, FP=0, FN=6, TP=0; threshold=0.3
+Random forest depth=6 weight=None: accuracy=57.14%, precision=0.00%, recall=0.00%, balanced accuracy=50.00%; TN=8, FP=0, FN=6, TP=0; threshold=0.5
+Random forest depth=6 weight=balanced: accuracy=57.14%, precision=0.00%, recall=0.00%, balanced accuracy=50.00%; TN=8, FP=0, FN=6, TP=0; threshold=0.4
+
+Supporting spreadsheets are not signed lab reports; unresolved records excluded, not corrected.
+Only four prior-day weather features used; all source types are unknown.
+Small date-clustered test set cannot establish reliable forecasting or deployment readiness.
+Reanalysis weather is retrospective estimation, not an archived operational forecast.
+Passed/failed laboratory examination is not a guarantee of drinking-water safety.
+Old synthetic experiment scores are not directly comparable to this dataset.
+Production model and database are unchanged.

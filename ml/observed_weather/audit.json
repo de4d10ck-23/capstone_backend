@@ -1,0 +1,25 @@
+{
+  "history_rows": 121,
+  "eligible_unique_station_days": 99,
+  "exported_rows": 99,
+  "skipped": {
+    "untested_or_unknown_result": 21,
+    "duplicate_station_day_result": 1
+  },
+  "weather_failures": [],
+  "class_counts": {
+    "failed": 63,
+    "passed": 36
+  },
+  "distinct_sample_dates": 12,
+  "notes": [
+    "Date is sample_date, never data-entry timestamp.",
+    "Training weather uses the two complete calendar days before sampling in Asia/Manila.",
+    "Sample-day fields are retrospective only; exclude from prospective morning predictions.",
+    "ERA5 reanalysis is gridded historical estimation, not an on-site weather measurement.",
+    "One recorded passed/failed outcome per station/day; untested and conflicting days excluded.",
+    "Current station coordinates/source type used; historical changes require separate verification.",
+    "Recorded passed/failed labels and migrated sample dates require verification against original laboratory records.",
+    "No generated outcomes, weather defaults, or production model changes."
+  ]
+}

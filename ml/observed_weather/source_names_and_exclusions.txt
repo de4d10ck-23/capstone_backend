@@ -1,0 +1,131 @@
+Water-source history inventory, retrieved 2026-11-22T14:21:09.155221+00:00
+History records: 121; distinct source IDs: 120
+Counts match earlier weather audit: True
+Names are current water_locations names; records are water_status_logs history entries.
+
+Excluded: duplicate station-day result: 1 entries, 1 distinct sources
+E. Wsy (1 sample) danao | Hantag | 2025-11-26 | failed
+
+Excluded: untested or unknown: 21 entries, 21 distinct sources
+Sandajong Spring Source | Cambooc | 2026-01-26 | untested
+New ws1 | Combado | 2026-11-05 | untested
+combado 3 | Combado | 2026-11-05 | untested
+Wsy(no sample) | Hantag | 2025-11-26 | untested
+Mauwang reservior (no sample) | Malapoc Norte | 2025-11-28 | untested
+MS Ka Tidol (1 sample) | Malapoc Sur | 2025-11-27 | untested
+MS Malapoc Sur(no sample) | Malapoc Sur | 2025-11-27 | untested
+MS Mother tank (1 Sample) | Malapoc Sur | 2025-11-27 | untested
+MS Piggery back Mnhs | Malapoc Sur | 2025-11-27 | untested
+MS Purok 2 MSNHS (1sample) | Malapoc Sur | 2025-11-27 | untested
+MS Purok 3 Katugasan (sample) | Malapoc Sur | 2025-11-27 | untested
+MS Spring Water Purok 2 (1sample) | Malapoc Sur | 2025-11-27 | untested
+MS tank no water (1 SAMPLE) | Malapoc Sur | 2025-11-27 | untested
+Ms Malapoc Sur Sandajong Tub (1 SAMPLE) | Malapoc Sur | 2025-11-27 | untested
+Ms Malapoc Sur Sandajong exist (1 SAMPLE) | Malapoc Sur | 2025-11-27 | untested
+Casivera likod sa barangay hall(no sample) | Matin-ao | 2025-12-03 | untested
+Marcelo main spring Intect box(no sample) | Matin-ao | 2025-12-03 | untested
+Deep well source purok mahoganu no sample | Rizal | 2025-12-10 | untested
+Purok Mahogani deep well Reservoir Main Source | Rizal | 2025-12-10 | untested
+Ka Dinoy Spring | San Isidro | 2026-01-19 | untested
+Steel Tank from Elihan Source | San Isidro | 2026-01-19 | untested
+
+Included: 99 entries, 99 distinct sources
+2nd Reservoir from Lanao Spring | Batuan | 2025-12-11 | failed
+Bugkanag BIS (First Tank) | Batuan | 2025-12-11 | failed
+Buho Spring (Open Main Source Purok 1 Tuog) | Batuan | 2025-12-11 | passed
+Bungkanag BIS (first faucet from first tank) | Batuan | 2025-12-11 | passed
+First Reservoir from Kakuwas Spring | Batuan | 2025-12-11 | passed
+First faucet from Monda Spring | Batuan | 2025-12-11 | failed
+First tank from Buho Spring | Batuan | 2025-12-11 | passed
+First tank from Tuhob Spring | Batuan | 2025-12-11 | failed
+Hunog-Hunog Spring | Batuan | 2025-12-11 | failed
+Jetmatic Pump (Purok Tambis) | Batuan | 2025-12-11 | failed
+Jetmatic Pump (Source from Kaugbong Spring) | Batuan | 2025-12-11 | passed
+Jetmatic Pump (from main source Buho Spring) | Batuan | 2025-12-11 | failed
+Kakuwas Spring (Intake Box) | Batuan | 2025-12-11 | passed
+Patong faucet (Source from Tank) | Batuan | 2025-12-11 | passed
+Tuhob Spring (open main source purok bungcanag) | Batuan | 2025-12-11 | failed
+First Tank (Source: Lunas Spring) | Cambooc | 2026-01-26 | failed
+First Tank (Source: Spring) | Cambooc | 2026-01-26 | passed
+Ka Paterno Jetmatic | Cambooc | 2026-01-26 | passed
+Kayale Jetmatic Pump | Cambooc | 2026-01-26 | passed
+Tambowang Spring (Open Main Source) | Cambooc | 2026-01-26 | failed
+Water Tub (Source: Sandajong Spring) | Cambooc | 2026-01-26 | passed
+Cacao Spring Intake Box (Main Source) | Combado | 2026-01-12 | failed
+Faucet Purok Caimito (Source:Cacao Spring) | Combado | 2026-01-12 | failed
+Faucet in REYMS (Source:Prime Water) | Combado | 2026-01-12 | passed
+Jetmatic Pump (Purok Narra) | Combado | 2026-01-13 | passed
+Jetmatic Pump (Purok Sambag 1) | Combado | 2026-01-13 | failed
+Jetmatic Pump (Purok Tambis) | Combado | 2026-01-13 | passed
+Jetmatic Pump 2 (Purok Sambag 1) | Combado | 2026-01-13 | failed
+MCNHS Faucet from motor tank (Source:Prime Water) | Combado | 2026-01-13 | passed
+Molave Steel Tank (Source: Cacao Spring) | Combado | 2026-01-13 | failed
+Residential Faucet (Source:Prime Water) | Combado | 2026-01-13 | passed
+A. hantag wsy (1 sample) | Hantag | 2025-11-26 | failed
+B. Wsy (1 sample) doheñas | Hantag | 2025-11-26 | failed
+C. Wsy (1 sample) martines spring | Hantag | 2025-11-26 | failed
+D. WSY Caperos (1 sample) | Hantag | 2025-11-26 | failed
+E. Wsy (1 sample) danao | Hantag | 2025-11-26 | failed
+F. Wsy (1 sample) catig | Hantag | 2025-11-26 | failed
+G. Wsy (1 sample) casisong purok2 | Hantag | 2025-11-26 | failed
+Amagos Spring (Purok 3) | Malapoc Norte | 2025-11-27 | failed
+Danao Intake (Inside zoo) | Malapoc Norte | 2025-11-28 | passed
+Danao Spring Source (JOINT RESERVOIR) | Malapoc Norte | 2025-11-27 | failed
+Danao Tank (inside zoo) | Malapoc Norte | 2025-11-27 | failed
+Felimon Spring (purok 1) | Malapoc Norte | 2025-11-28 | failed
+Filemon Spring (Sitio pangi) | Malapoc Norte | 2025-11-28 | failed
+First tank from ka odang spring (purok 1) | Malapoc Norte | 2025-11-28 | failed
+First tank from kausi spring (purok 1) | Malapoc Norte | 2025-11-28 | failed
+KA ODANG (Purok 5) | Malapoc Norte | 2025-11-27 | failed
+KA ODANG MAIN SOURCE RESERVOIR | Malapoc Norte | 2025-11-28 | failed
+KUBI SPRING (PUROK 4) | Malapoc Norte | 2025-11-27 | failed
+Ka Paeng Spring (not drinkable) | Malapoc Norte | 2025-11-28 | failed
+Kapaeng 1st tank | Malapoc Norte | 2025-11-28 | failed
+Karaatan Spring (First Faucet) | Malapoc Norte | 2025-11-27 | failed
+LIPTONG SPRING | Malapoc Norte | 2025-11-27 | failed
+MATICAO FIRST RESERVOIR (purok 6) | Malapoc Norte | 2025-11-27 | failed
+MN Piggery | Malapoc Norte | 2025-11-28 | failed
+Malapoc Norte City Agriculture Office First faucet from Mario's spring | Malapoc Norte | 2025-11-28 | failed
+Maticao/Maticol Main Source (Matin ao) | Malapoc Norte | 2025-11-28 | failed
+Mauwang Spring Source (JOINT RESERVOIR) | Malapoc Norte | 2025-11-27 | failed
+San Lorenzo faucet | Malapoc Norte | 2025-11-28 | failed
+Tomas Spring (Purok 3) | Malapoc Norte | 2025-11-28 | failed
+karaatan spring, (danao forest park) | Malapoc Norte | 2025-11-28 | passed
+Ms Malapoc Sur Sandajong(1 sample) | Malapoc Sur | 2025-11-27 | failed
+A. Amagus Spring Purok 4 Source | Matin-ao | 2025-12-03 | passed
+B. Marcelo first concrete tank | Matin-ao | 2025-12-03 | passed
+C. 3rd tank from minte spring purok 4 inside church | Matin-ao | 2025-12-03 | passed
+D. Casivera main spring | Matin-ao | 2025-12-03 | failed
+E. Faucet from basil purok 2 | Matin-ao | 2025-12-03 | passed
+F. Yuni spring | Matin-ao | 2025-12-03 | passed
+sungkol spring, main source | Matin-ao | 2025-12-03 | failed
+Catiyong spring E 1 sample | Rizal | 2025-12-10 | failed
+Cirelo Jetmatic Pump Purok Mahogani(1 sample) B | Rizal | 2025-12-10 | passed
+First Faucet from Source deepwell Purok Mahogani (1 sample) | Rizal | 2025-12-10 | passed
+Rizal Water System Purok Acasia 1 sample F | Rizal | 2025-12-10 | passed
+Victor Spring 2 Purok nangka (1 sample) D | Rizal | 2025-12-10 | passed
+Victor Spring Purok nangka (1 sample) C | Rizal | 2025-12-10 | failed
+Baler Spring | San Isidro | 2026-01-19 | failed
+Buho Spring (Open Main Source) | San Isidro | 2026-01-19 | failed
+Elihan First Tank Reservoir | San Isidro | 2026-01-19 | failed
+Elihan Spring (Main Source Intake Box) | San Isidro | 2026-01-19 | failed
+Jaylord Jetmatic | San Isidro | 2026-01-19 | passed
+Ka Eping | San Isidro | 2026-01-19 | passed
+Ka Pyohok (Open Main Source) | San Isidro | 2026-01-19 | passed
+Ka Tano Spring (Open Main Source) | San Isidro | 2026-01-19 | failed
+Nano Spring (Open Main Source) | San Isidro | 2026-01-19 | failed
+Piyay Spring (Open Main Source) | San Isidro | 2026-01-19 | failed
+Ramon Jetmatic | San Isidro | 2026-01-19 | passed
+Tagima First Steel Tank | San Isidro | 2026-01-20 | failed
+Tagima Spring (Main Source Intake Box) | San Isidro | 2026-01-19 | failed
+Waning Spring | San Isidro | 2026-01-19 | passed
+2. Sampaguita Jetmatic | Tagnipa | 2026-01-26 | passed
+Bombil Jetmatic | Tagnipa | 2026-01-26 | passed
+Concrete Reservoir from Cacao Spring | Tagnipa | 2026-01-27 | failed
+Lantana Jetmatic | Tagnipa | 2026-01-26 | failed
+Nawasa Planta | Tagnipa | 2026-01-26 | failed
+Residential Faucet Source:Nawasa | Tagnipa | 2026-01-26 | passed
+Rosal Jetmatic | Tagnipa | 2026-01-26 | failed
+Sambag Jetmatic | Tagnipa | 2026-01-26 | failed
+Sampaguita Jetmatic | Tagnipa | 2026-01-26 | passed
+Tubod | Tagnipa | 2026-01-27 | failed

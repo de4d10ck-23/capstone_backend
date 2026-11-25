@@ -3,16 +3,22 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from core.config import settings
 from routers import (
-    auth, users, water_locations, households, analytics,
+    auth, users, water_locations, households, analytics, activity_logs,
     reports, notifications, inspections, resident_reports, forecast, map, hazards, weather
 )
 
 app = FastAPI(title="WaterWatch API", version="2.0.0")
 
+from services.audit_service import AuditMiddleware, flush_outbox
+from starlette.concurrency import run_in_threadpool
+
+app.add_middleware(AuditMiddleware)
+
 from services.heatmap_service import start_heatmap_scheduler, stop_heatmap_scheduler
 
 @app.on_event("startup")
 async def on_startup():
+    await run_in_threadpool(flush_outbox)
     start_heatmap_scheduler()
 
 @app.on_event("shutdown")
@@ -36,6 +42,7 @@ def root():
 
 # Include Routers
 app.include_router(auth.router)
+app.include_router(activity_logs.router)
 app.include_router(users.router)
 app.include_router(water_locations.router)
 app.include_router(households.router)

@@ -1,0 +1,18 @@
+{
+  "backup": "C:\\Users\\johnk\\Documents\\Capstone\\New\\backend\\ml\\model_backups\\20261125T051218185546Z",
+  "model_version": "tuned-historical-simulation-v1",
+  "activated_at": "2026-11-25T05:12:18.185546+00:00",
+  "source_sha256": "9b940a17a1a0007a2ce09c0957fd653a776926fd78e6396edfaed8580a24998e",
+  "evaluation_scope": "historical_synthetic_precleanup_base_rf",
+  "caveats": [
+    "Scenario-generated weather and labels; not real-world forecast validation.",
+    "Historical test results were previously inspected; comparison is exploratory.",
+    "Station holdout reuses the existing dataset; it is not a new prospective test.",
+    "Validation scores select the candidate and are not unbiased final estimates.",
+    "Production combines RF probabilities with hazard adjustments and different thresholds; this experiment does not validate that combined system.",
+    "Historical pre-cleanup candidate; generated training data included development-source scenarios.",
+    "144 previously inspected simulated test rows; not measured real-world accuracy.",
+    "App neutralizes legacy hazard inputs and adds separate hazard weights and category thresholds.",
+    "No retraining performed during activation. Existing saved forecasts are not regenerated."
+  ]
+}

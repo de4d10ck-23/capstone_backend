@@ -1,0 +1,41 @@
+Raw inventory: 99 confirmed local + 257 external = 356.
+External eligible: 254; confirmed local E. coli subset: 89.
+The 10 broader-status-only records remain confirmed and are used in the all-local status model.
+The two experiments use different targets and test populations: do not rank their accuracy directly.
+
+All confirmed current sources: bacteriological status RF
+Local: 99 eligible, 83 training, 16 test.
+External: 0 eligible training records. Classes: {}
+Test dates: ['2026-01-26', '2026-01-26']. Classes: {'safe_passed': 8, 'contaminated_failed': 8}
+
+local_only: accuracy=50.00%, recall=0.00%, specificity=100.00%, balanced accuracy=50.00%; TN=8, FP=0, FN=8, TP=0; threshold=0.3, external weight=0
+
+All confirmed current records retained; target is recorded bacteriological status, not E. coli detection specifically.
+Shared trainer target_ecoli column denotes the generic response here: use target_status/current_status for interpretation.
+No external records used in this arm because broader PASSED/FAILED cannot be equated to E. coli absence/presence.
+Weather-only retrospective experiment, not a safety certification or operational forecast validation.
+Small clustered test set drawn from previously inspected data; further prospective evaluation needed.
+Current source snapshot rechecked against supporting spreadsheets, not signed laboratory reports or a fresh live DB query.
+Hyperparameters and threshold chosen on local forward validation; production model and database unchanged.
+Current-date E. coli RF: local versus local plus external
+Local: 89 eligible, 69 training, 20 test.
+External: 254 eligible training records. Classes: {'0': 244, '1': 10}
+Test dates: ['2026-01-19', '2026-01-26']. Classes: {'not_detected': 9, 'detected': 11}
+
+local_only: accuracy=65.00%, recall=54.55%, specificity=77.78%, balanced accuracy=66.16%; TN=7, FP=2, FN=5, TP=6; threshold=0.4, external weight=0
+local_plus_external: accuracy=45.00%, recall=0.00%, specificity=100.00%, balanced accuracy=50.00%; TN=9, FP=0, FN=11, TP=0; threshold=0.7, external weight=0.25
+
+Experimental E. coli detection model; not the application broader passed/failed target or a safety probability.
+Local supporting spreadsheets are not signed laboratory reports; missing E. coli/date evidence excluded.
+External field E. coli estimates and local qualitative results may differ in method and detection limit.
+Malawi post-flood intervention population differs from Maasin; source types are not harmonized.
+Only prior-day air temperature/humidity and prior 1/2-day rainfall used; no hazard weights or lab predictors.
+Weather is ERA5 reanalysis in each country local timezone, not an archived operational forecast.
+Small date-clustered local evaluation; these local data have appeared in prior experiments, so this is not a pristine final test.
+Hyperparameters and external row weight selected on local forward validation, not test scores.
+Production model and database unchanged. Further prospective local testing is needed.
+
+Model settings and splits
+all_99_status_model/local_only: training 83 (83.84%), testing 16 (16.16%). 200 trees, min leaf 3, seed 42, {'max_depth': 6, 'class_weight': 'balanced'}, threshold 0.3, external weight 0.
+compatible_external_model/local_only: training 69 (77.53%), testing 20 (22.47%). 200 trees, min leaf 3, seed 42, {'max_depth': 3, 'class_weight': 'balanced'}, threshold 0.4, external weight 0.
+compatible_external_model/local_plus_external: training 323 (94.17%), testing 20 (5.83%). 200 trees, min leaf 3, seed 42, {'max_depth': 3, 'class_weight': 'balanced'}, threshold 0.7, external weight 0.25.

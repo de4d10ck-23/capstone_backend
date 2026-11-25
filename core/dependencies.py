@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, status, Request
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 
 from core.security import decode_access_token
@@ -26,6 +26,7 @@ VALID_ROLES = {
 # ---------------------------------------------------------------------------
 async def get_current_user(
     credentials: Annotated[HTTPAuthorizationCredentials, Depends(security_scheme)],
+    request: Request = None,
 ) -> dict:
     """Decode the bearer token and fetch the full user row from Supabase."""
     payload = decode_access_token(credentials.credentials)
@@ -52,6 +53,8 @@ async def get_current_user(
         )
 
     user = result.data[0]
+    if request is not None:
+        request.state.audit_actor = user
     if payload.get("auth_version", 0) != user.get("auth_version", 0):
         raise HTTPException(status_code=401, detail="Session expired. Please sign in again.")
     if not user.get("email_verified", True):
@@ -67,6 +70,7 @@ async def get_current_user(
 
 async def get_optional_user(
     credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(security_scheme_optional)] = None,
+    request: Request = None,
 ) -> dict | None:
     """Decode bearer token if provided; return None without error if unauthenticated."""
     if not credentials or not credentials.credentials:
@@ -81,8 +85,11 @@ async def get_optional_user(
         sb = get_supabase()
         result = sb.table("users").select("*").eq("id", user_id).single().execute()
         user = result.data
-        return user if (user and user.get("is_active") and user.get("email_verified", True)
-                        and payload.get("auth_version", 0) == user.get("auth_version", 0)) else None
+        if user and user.get("is_active") and user.get("email_verified", True) and payload.get("auth_version", 0) == user.get("auth_version", 0):
+            if request is not None:
+                request.state.audit_actor = user
+            return user
+        return None
     except Exception:
         return None
 

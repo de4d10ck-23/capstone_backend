@@ -1,0 +1,27 @@
+Prior 69/31 audit superseded: comma-free dates and decimal Excel serial dates were parsed incorrectly.
+Supporting spreadsheet consistency only; no database status or sampling date has been changed.
+
+CURRENT SOURCES
+{"safe": 36, "contaminated": 63, "unknown": 21}
+{"current_status_and_date_supported": 99, "unknown_but_source_has_test_indicator": 7, "unknown_without_matching_dated_result": 14}
+
+DATED HISTORY RECORDS
+{"date_and_test_indicator_consistent": 89, "sample_date_not_in_source": 10}
+
+CURRENT SOURCES NEEDING REVIEW
+MS Ka Tidol (1 sample) (Malapoc Sur): unknown, 2025-11-27; unknown_but_source_has_test_indicator
+  Malapoc Sur.xlsx xl/worksheets/sheet2.xml row 9: date=NOV. 27, 2025; E.coli=NEGATIVE; coliform=POSITIVE; exam=
+MS Mother tank (1 Sample) (Malapoc Sur): unknown, 2025-11-27; unknown_but_source_has_test_indicator
+  Malapoc Sur.xlsx xl/worksheets/sheet2.xml row 6: date=NOV. 27, 2025; E.coli=NEGATIVE; coliform=POSITIVE; exam=
+MS Purok 2 MSNHS (1sample) (Malapoc Sur): unknown, 2025-11-27; unknown_but_source_has_test_indicator
+  Malapoc Sur.xlsx xl/worksheets/sheet2.xml row 8: date=NOV. 27, 2025; E.coli=NEGATIVE; coliform=POSITIVE; exam=
+MS Purok 3 Katugasan (sample) (Malapoc Sur): unknown, 2025-11-27; unknown_but_source_has_test_indicator
+  Malapoc Sur.xlsx xl/worksheets/sheet2.xml row 7: date=NOV. 27, 2025; E.coli=NEGATIVE; coliform=POSITIVE; exam=
+MS Spring Water Purok 2 (1sample) (Malapoc Sur): unknown, 2025-11-27; unknown_but_source_has_test_indicator
+  Malapoc Sur.xlsx xl/worksheets/sheet2.xml row 11: date=NOV. 27, 2025; E.coli=POSITIVE; coliform=POSITIVE; exam=
+Ms Malapoc Sur Sandajong Tub (1 SAMPLE) (Malapoc Sur): unknown, 2025-11-27; unknown_but_source_has_test_indicator
+  Malapoc Sur.xlsx xl/worksheets/sheet1.xml row 4: date=27 Nov 2025; E.coli=; coliform=; exam=
+  Malapoc Sur.xlsx xl/worksheets/sheet2.xml row 4: date=NOV. 27, 2025; E.coli=POSITIVE; coliform=POSITIVE; exam=
+Ms Malapoc Sur Sandajong exist (1 SAMPLE) (Malapoc Sur): unknown, 2025-11-27; unknown_but_source_has_test_indicator
+  Malapoc Sur.xlsx xl/worksheets/sheet1.xml row 5: date=27 Nov 2025; E.coli=; coliform=; exam=
+  Malapoc Sur.xlsx xl/worksheets/sheet2.xml row 5: date=NOV. 27, 2025; E.coli=NEGATIVE; coliform=POSITIVE; exam=

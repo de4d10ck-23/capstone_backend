@@ -1,0 +1,122 @@
+﻿history_id,location_id,source_name,barangay,sample_date,recorded_result,category
+c42402b2-773e-4ca8-9b19-ba096fc7c68f,1b2e055d-bb61-4d3c-a9db-db12d124b9a4,2nd Reservoir from Lanao Spring,Batuan,2025-12-11,failed,Included
+667852ca-d0ca-4b5e-9800-10306d3a3c67,c287e954-53aa-4663-a043-eac222871492,Bugkanag BIS (First Tank),Batuan,2025-12-11,failed,Included
+955276f4-f2a5-41a3-b704-0953022e498a,00091f6f-b980-42d6-9723-31e58c90b373,Buho Spring (Open Main Source Purok 1 Tuog),Batuan,2025-12-11,passed,Included
+f3e6cdd3-500c-4a75-930d-c453ceb5fb19,a244cd3b-e9d7-46cf-8b26-d4dbf6403446,Bungkanag BIS (first faucet from first tank),Batuan,2025-12-11,passed,Included
+a58a07ed-32bd-4d9d-b946-70a590c7dff9,8cce4feb-8c46-44fb-8098-4acabaf8f765,First Reservoir from Kakuwas Spring,Batuan,2025-12-11,passed,Included
+e2d8edb2-0bd6-4841-9040-bd4ea5be317e,5174ced2-f426-4680-bc81-5571d98dd7ed,First faucet from Monda Spring,Batuan,2025-12-11,failed,Included
+644cdc2b-2a6b-4eab-9093-c05339c13f2b,a86285d2-990e-4981-a21f-25cfdb0725a7,First tank from Buho Spring,Batuan,2025-12-11,passed,Included
+346599de-422e-41f3-990c-ae462574a7d1,4bac2ce7-3dc7-4459-ad1d-4d2aa3b08fee,First tank from Tuhob Spring,Batuan,2025-12-11,failed,Included
+7a987d31-5bb2-4523-99ff-d2f67dcb6454,6edf8b35-c552-43b9-abeb-0478d9bb1986,Hunog-Hunog Spring,Batuan,2025-12-11,failed,Included
+f2fd2793-8332-462e-b513-73538b41c997,59246dab-50c4-4992-8668-548423f13107,Jetmatic Pump (Purok Tambis),Batuan,2025-12-11,failed,Included
+3106a153-9de8-4a03-8fc1-5450f6b23189,d3c7c293-511f-44df-a982-5512b18f94b0,Jetmatic Pump (Source from Kaugbong Spring),Batuan,2025-12-11,passed,Included
+f119404c-21e4-41cf-9bf5-f70c05e266a9,dd562f0b-a18b-4901-a380-0af3a9887601,Jetmatic Pump (from main source Buho Spring),Batuan,2025-12-11,failed,Included
+a6146231-66c6-49f2-b14f-9e93d1a2c541,4430ebce-294d-4b74-877b-fe938b0eb020,Kakuwas Spring (Intake Box),Batuan,2025-12-11,passed,Included
+c063f043-88e6-42d4-98d0-d3819a6900da,4a031366-6afb-4378-a36d-6d2f1af56a07,Patong faucet (Source from Tank),Batuan,2025-12-11,passed,Included
+0ff29fb8-42f5-4a69-82e5-f36dc0c992ce,f6f6553d-aed5-4fac-b64d-2d504056d36e,Tuhob Spring (open main source purok bungcanag),Batuan,2025-12-11,failed,Included
+4ac8657f-c2c4-4ec5-9d0e-748a50a93174,c61ea261-a379-459e-9ab5-4bd9a55dcf73,First Tank (Source: Lunas Spring),Cambooc,2026-01-26,failed,Included
+53fb77b3-df82-4b69-a0b9-d2b771a848bd,a7838ade-5785-4adb-b0ca-adff109e4908,First Tank (Source: Spring),Cambooc,2026-01-26,passed,Included
+35a8afee-f6dd-4161-8754-6d8fb2398454,b9167c9f-133b-44a6-b3f4-e55dec11a499,Ka Paterno Jetmatic,Cambooc,2026-01-26,passed,Included
+9bbd25a3-b96c-49d8-9bc0-fa2f80c9894f,a80f0a7a-b0ea-49dd-83da-6440b8ed088c,Kayale Jetmatic Pump,Cambooc,2026-01-26,passed,Included
+8328dac2-b7a1-4152-9481-c7633dd54a38,471873e4-e12c-4e83-9eb4-dcacc2981ca4,Sandajong Spring Source,Cambooc,2026-01-26,untested,Excluded: untested or unknown
+9b900bb4-28c1-46ee-bdc4-e80df4b1f68a,af871188-95ff-448d-9585-7a6cfe807e4c,Tambowang Spring (Open Main Source),Cambooc,2026-01-26,failed,Included
+fe3989de-3fa9-4b48-8c19-50a091911d32,52cacd05-fdfd-48c8-bdb6-c570ac254f69,Water Tub (Source: Sandajong Spring),Cambooc,2026-01-26,passed,Included
+5c7b7b37-b98c-49da-b71e-b70f221c49aa,b249eca3-1fb9-48a0-a081-7fdce1337b85,Cacao Spring Intake Box (Main Source),Combado,2026-01-12,failed,Included
+bd3a3030-241f-41d7-8e21-71dc71364ddf,c9d2bb7f-78e8-4b87-ad33-a928e46895c9,Faucet Purok Caimito (Source:Cacao Spring),Combado,2026-01-12,failed,Included
+7c05cff6-4cac-4a2c-8c35-2b7897537814,be492c0d-f8f2-4ff9-8969-5b4a2137a075,Faucet in REYMS (Source:Prime Water),Combado,2026-01-12,passed,Included
+1f042031-906e-4369-8b64-30b52949cdad,ddc2aa31-1b21-4f59-8a38-6bb257d7b1e0,Jetmatic Pump (Purok Narra),Combado,2026-01-13,passed,Included
+37fc672b-a8a5-4fdd-b613-d70e2dc38852,08df986a-2df2-4f37-b7ee-3024c45768fc,Jetmatic Pump (Purok Sambag 1),Combado,2026-01-13,failed,Included
+1c708d62-3a52-4015-a084-02149ab449ac,80ccee6c-167f-45c1-8d85-a57f84bb4544,Jetmatic Pump (Purok Tambis),Combado,2026-01-13,passed,Included
+983c5f69-ca54-4156-9f8c-58713d303123,65f52cc2-f6bf-45ca-8da5-fee4b04013e4,Jetmatic Pump 2 (Purok Sambag 1),Combado,2026-01-13,failed,Included
+e7d1d421-d00d-4a0c-a829-9c218b7384c6,5e764e8b-4382-4e7e-b88b-ef72db9d1754,MCNHS Faucet from motor tank (Source:Prime Water),Combado,2026-01-13,passed,Included
+cb573042-44fc-4eeb-8009-913445f6f7c7,017ec9b7-c226-4d69-8a4c-6dbaee18064b,Molave Steel Tank (Source: Cacao Spring),Combado,2026-01-13,failed,Included
+a4361cfa-e652-46a3-97df-bc9344a6b867,05dd00a9-9db0-4609-83b0-70b235bdd004,New ws1,Combado,2026-11-05,untested,Excluded: untested or unknown
+1f237b4f-ac44-4e59-9b0e-310fdf00c016,9c409f00-3f59-4565-aca2-1eb44686eca0,Residential Faucet (Source:Prime Water),Combado,2026-01-13,passed,Included
+53b330b1-aa66-4887-b094-eccecfc1bb57,b09dc4e8-44bf-431c-8ba0-569892ce447c,combado 3,Combado,2026-11-05,untested,Excluded: untested or unknown
+50caa2c8-1248-43cf-890a-c3fd33dd87f5,524cd6dc-ac78-4e01-a5e6-91966fde4134,A. hantag wsy (1 sample),Hantag,2025-11-26,failed,Included
+86f385f9-fe70-457d-aefe-7ad4b81e7283,993dcdfd-b521-4b62-b74b-5772f8f7051d,B. Wsy (1 sample) doheñas,Hantag,2025-11-26,failed,Included
+40291915-92a7-4032-9f4c-891063edfd92,1b2302cd-b507-41a3-8975-5c1e32028090,C. Wsy (1 sample) martines spring,Hantag,2025-11-26,failed,Included
+6517a824-e231-4317-991a-8ab3a87fd7ea,c7c575f6-9002-4f15-9c77-f8c8f1c3d5f0,D. WSY Caperos (1 sample),Hantag,2025-11-26,failed,Included
+75d4cbb3-60c7-4857-b1a5-afb5effafcc5,e02dc501-f12e-4af7-9da0-ed848eb96641,E. Wsy (1 sample) danao,Hantag,2025-11-26,failed,Included
+e8a5b433-26d3-42bd-8505-6ea649545d8e,e02dc501-f12e-4af7-9da0-ed848eb96641,E. Wsy (1 sample) danao,Hantag,2025-11-26,failed,Excluded: duplicate station-day result
+522e780b-6e7b-4795-8b33-af92807a2603,9929014f-292b-4fdc-b911-c51d9c99a787,F. Wsy (1 sample) catig,Hantag,2025-11-26,failed,Included
+081b5054-f735-4cd0-a044-83ad73e723b1,9996d7bb-f6d5-4fe1-9b48-5315a7fc8c63,G. Wsy (1 sample) casisong purok2,Hantag,2025-11-26,failed,Included
+5ec011c4-e2fb-47ae-8bc6-e6463cd18ad3,ed4c31d8-0525-420f-8822-8e421e68f20d,Wsy(no sample),Hantag,2025-11-26,untested,Excluded: untested or unknown
+43377476-ef3c-4ba4-b1d6-4f483ba8fa0e,a4242c7b-4cd9-4880-909f-70b99ed580ea,Amagos Spring (Purok 3),Malapoc Norte,2025-11-27,failed,Included
+4dd8b3be-7e81-4bb4-a38f-59c51fc169fb,fe797586-2ffa-4721-9199-6131bc83d5f7,Danao Intake (Inside zoo),Malapoc Norte,2025-11-28,passed,Included
+6e37c3c1-7716-4fbd-82a5-233f30caf6c2,ef9799d2-fed9-4dbd-b571-ccf6cef94452,Danao Spring Source (JOINT RESERVOIR),Malapoc Norte,2025-11-27,failed,Included
+e60182cf-03a5-4fdd-b177-c7956d59d5c2,4a996e0c-b362-448f-8beb-e86256ebee61,Danao Tank (inside zoo),Malapoc Norte,2025-11-27,failed,Included
+447f53e0-0c52-47ed-99a2-d6cc6a39c042,e5e61028-9110-4daa-96fc-f272f99e3a50,Felimon Spring (purok 1),Malapoc Norte,2025-11-28,failed,Included
+67377807-351a-4fbc-8a73-0b6db12a03ef,807822b8-fb81-4456-8d35-e4078ade9784,Filemon Spring (Sitio pangi),Malapoc Norte,2025-11-28,failed,Included
+d6ae9ef4-f310-42b6-9be1-f7820cd73d6a,0b9b7989-d607-44da-9e06-dd34d3046a08,First tank from ka odang spring (purok 1),Malapoc Norte,2025-11-28,failed,Included
+2d16123e-dcbc-45b9-9b71-3cedec97c8dc,78e143ab-1178-4c5f-a8c4-209ca8a4ee30,First tank from kausi spring (purok 1),Malapoc Norte,2025-11-28,failed,Included
+e8e64bda-6467-44cb-b578-e0191065af39,ee1f33f4-b6a6-4952-9314-8604440d6e14,KA ODANG (Purok 5),Malapoc Norte,2025-11-27,failed,Included
+58c46298-0526-4253-8c04-43cb16043dd8,671bf62c-b322-4d95-bd75-c80741510af6,KA ODANG MAIN SOURCE RESERVOIR,Malapoc Norte,2025-11-28,failed,Included
+63bf1f10-70e8-4a61-b031-19adcd9e7225,14d5c087-c0d6-42e8-aa0f-b286c6c104fa,KUBI SPRING (PUROK 4),Malapoc Norte,2025-11-27,failed,Included
+bba6e112-ed3f-449a-a9e5-4cde524bf0a8,00b39603-a5de-4a81-b7b8-661e890d43c1,Ka Paeng Spring (not drinkable),Malapoc Norte,2025-11-28,failed,Included
+ec22f835-7a9f-49da-91f9-47542d9124d8,3fe68e09-8d1e-4960-bd90-8c06a1819b40,Kapaeng 1st tank,Malapoc Norte,2025-11-28,failed,Included
+b4905b10-bf77-4ea9-814a-18c8c9599890,0fb27b26-7d24-4f6a-8642-14cf2bb0c6d6,Karaatan Spring (First Faucet),Malapoc Norte,2025-11-27,failed,Included
+da7ad003-7d7f-458e-9ebe-f0978c4805d8,1afe6235-762f-4d5d-a246-a5899219c45c,LIPTONG SPRING,Malapoc Norte,2025-11-27,failed,Included
+a737d334-de61-4855-974e-69dad3b5466f,32a81acc-daa2-4963-98e4-80d090b828ed,MATICAO FIRST RESERVOIR (purok 6),Malapoc Norte,2025-11-27,failed,Included
+f79a8f81-83f8-4a85-be16-76d438b1d861,034aa0b4-1a4a-42de-ac4f-de983d8376c0,MN Piggery,Malapoc Norte,2025-11-28,failed,Included
+5a2a5ff2-4cb3-4981-aaac-9df36dddc7cb,6b10b2d7-f328-42c0-a2a2-38b9458dce29,Malapoc Norte City Agriculture Office First faucet from Mario's spring,Malapoc Norte,2025-11-28,failed,Included
+c56cf39e-8120-4447-be73-5af16ac4961b,a3f477d6-60a0-4f56-afd1-85f3d2e4e362,Maticao/Maticol Main Source (Matin ao),Malapoc Norte,2025-11-28,failed,Included
+352d8f3f-0ffc-4e19-ae83-126afd69cef9,9d0814de-40f9-4f51-a5bf-418755039bae,Mauwang Spring Source (JOINT RESERVOIR),Malapoc Norte,2025-11-27,failed,Included
+51ccf656-a2cc-4d46-bc04-e5c67a1ab490,1105d298-5f6e-4a90-a7a9-805485823e4e,Mauwang reservior (no sample),Malapoc Norte,2025-11-28,untested,Excluded: untested or unknown
+8915e2f5-179f-4ef6-b29f-cee86e28040f,83840181-5416-416d-bde2-2b93e69a7281,San Lorenzo faucet,Malapoc Norte,2025-11-28,failed,Included
+3ce3d656-6c9d-4ddb-aee3-df6a5b1226e4,d07cbe35-22c4-4944-b327-3e20d8107f70,Tomas Spring (Purok 3),Malapoc Norte,2025-11-28,failed,Included
+8bcf48b9-6ae5-46cb-8e11-287c4c60aa4e,6c411d35-4c0f-495d-9d7d-eb06cc40b9fa,"karaatan spring, (danao forest park)",Malapoc Norte,2025-11-28,passed,Included
+8b3590cf-9b73-4ee5-b7a9-bc39aca62f0b,331ece8b-35c5-4e01-8220-5d817e08a7fe,MS Ka Tidol (1 sample),Malapoc Sur,2025-11-27,untested,Excluded: untested or unknown
+1d2485fd-3d5a-4400-8e6b-ee3bbada9bd4,66a4af5d-eaeb-4a13-834e-9577f2b1904a,MS Malapoc Sur(no sample),Malapoc Sur,2025-11-27,untested,Excluded: untested or unknown
+baaa6ca0-3d42-4a4b-9fee-09b49fb9d1ca,82d11bf5-38b8-4e6a-b95c-a0a0b67eb041,MS Mother tank (1 Sample),Malapoc Sur,2025-11-27,untested,Excluded: untested or unknown
+257103e7-00ab-4794-91b7-17718f8ec298,2ff679a3-19d8-4649-b2b0-40078e8141d7,MS Piggery back Mnhs,Malapoc Sur,2025-11-27,untested,Excluded: untested or unknown
+7ab4b8c6-4c26-4f7b-997f-28478c12af5f,9b0abe51-28b6-47d3-b316-718aad94553f,MS Purok 2 MSNHS (1sample),Malapoc Sur,2025-11-27,untested,Excluded: untested or unknown
+0829b18f-13f1-46be-acc6-0a7a980b701f,8a18443c-dfb1-452a-b982-f20888089095,MS Purok 3 Katugasan (sample),Malapoc Sur,2025-11-27,untested,Excluded: untested or unknown
+ba90f2b4-787e-493b-92ac-781447fa1df8,6db26d96-4053-41e9-bfb3-0b1beda15579,MS Spring Water Purok 2 (1sample),Malapoc Sur,2025-11-27,untested,Excluded: untested or unknown
+213abd10-1ede-4ff2-b338-ffdb1341f70d,0cf019ab-5a7e-4197-af65-a23414c1f73c,MS tank no water (1 SAMPLE),Malapoc Sur,2025-11-27,untested,Excluded: untested or unknown
+9aed4fb8-5393-4703-a72d-7b4b5b8d87e2,c59164e6-c7c7-42ec-b707-72635bdf860b,Ms Malapoc Sur Sandajong Tub (1 SAMPLE),Malapoc Sur,2025-11-27,untested,Excluded: untested or unknown
+36965615-ef8c-4006-b4f1-b4d49bf889ff,b3fd0481-825b-402a-bc93-45c23b52411d,Ms Malapoc Sur Sandajong exist (1 SAMPLE),Malapoc Sur,2025-11-27,untested,Excluded: untested or unknown
+cc5e5a79-8216-4fd1-9fc1-96d4d432966f,605600e9-9194-4231-9619-24dd6b2ff33a,Ms Malapoc Sur Sandajong(1 sample),Malapoc Sur,2025-11-27,failed,Included
+eb32be0d-f4f1-4647-938f-886846ca1bcd,be1a6e61-b81d-4d3a-b4d9-404ced699fc2,A. Amagus Spring Purok 4 Source,Matin-ao,2025-12-03,passed,Included
+d8dd942a-b2c3-41bc-be56-d29564c5b51d,e6be7411-75ea-4c26-8a8f-fcab04797edd,B. Marcelo first concrete tank,Matin-ao,2025-12-03,passed,Included
+5054366a-11db-4b25-a52f-049201af6880,7c6c7ce5-9696-462b-ac75-a8499f05e525,C. 3rd tank from minte spring purok 4 inside church,Matin-ao,2025-12-03,passed,Included
+9511dd33-642b-4fee-b6b2-25b3bc24bea5,1d5a07cf-5761-4d7f-8768-42e8b73a6338,Casivera likod sa barangay hall(no sample),Matin-ao,2025-12-03,untested,Excluded: untested or unknown
+3977f114-c461-49b1-b878-29b95b70f817,96329251-1666-4e29-b580-af2a1c2d7340,D. Casivera main spring,Matin-ao,2025-12-03,failed,Included
+8851c0d4-479f-4366-8d1e-d2fc1c3ebc5d,9de81624-503d-4c83-a95a-36dae1da4a98,E. Faucet from basil purok 2,Matin-ao,2025-12-03,passed,Included
+345fd473-d171-4b94-9871-40abc3b62799,9ff44519-31ee-49ac-8b22-575a33fa2ccd,F. Yuni spring,Matin-ao,2025-12-03,passed,Included
+4363c207-a205-441a-a7ff-6afc92e7a917,da4e0c4d-8cc8-43b7-8f56-a579f7c8be7c,Marcelo main spring Intect box(no sample),Matin-ao,2025-12-03,untested,Excluded: untested or unknown
+28666533-19c2-40bc-a31e-86789e2fe28a,5d89e318-c407-4240-8c91-2409c8925b26,"sungkol spring, main source",Matin-ao,2025-12-03,failed,Included
+45088f23-2690-4819-a207-a65b7c806088,c8d5167c-bd3b-4ac8-9c1a-a8686d0caf70,Catiyong spring E 1 sample,Rizal,2025-12-10,failed,Included
+4598b6b1-42f3-467f-a8ad-3913f9ef6ef8,fa577429-e061-4ea9-92e4-f1ba2fc748a1,Cirelo Jetmatic Pump Purok Mahogani(1 sample) B,Rizal,2025-12-10,passed,Included
+badd77fe-e9a2-4ee1-a7e0-11b79a873500,05fac906-4406-4725-aaa5-7b216f9c1d60,Deep well source purok mahoganu no sample,Rizal,2025-12-10,untested,Excluded: untested or unknown
+3947ee36-ab83-487a-8195-c99c9b1ce0d2,5f26bc51-cbf2-4aef-9adb-fa975b63b7d3,First Faucet from Source deepwell Purok Mahogani (1 sample),Rizal,2025-12-10,passed,Included
+505b3524-b654-4d45-9c71-9b0282134397,8aea4ac3-b461-4576-997c-7cdeadf8a634,Purok Mahogani deep well Reservoir Main Source,Rizal,2025-12-10,untested,Excluded: untested or unknown
+980532f8-2c0e-47c7-a54b-c15387265fb0,26b838cd-bcd7-4e41-9ee8-747d33840e32,Rizal Water System Purok Acasia 1 sample F,Rizal,2025-12-10,passed,Included
+0a38b1c5-888d-469f-bec1-6c0e0a5e6575,ee66a838-49ce-4586-836d-75d4f7fcedd5,Victor Spring 2 Purok nangka (1 sample) D,Rizal,2025-12-10,passed,Included
+081e7d6b-28c4-49b4-a610-334521195dfc,b355aec8-193f-4462-84f7-343a6f454d53,Victor Spring Purok nangka (1 sample) C,Rizal,2025-12-10,failed,Included
+ac4a20b8-6370-4735-b7ae-6a8f9f49cbaa,59e547fb-7552-442a-ad0f-13454ea5d91a,Baler Spring,San Isidro,2026-01-19,failed,Included
+3a89484c-dc67-4841-8536-c9efddee85e8,f9678a53-2b1a-42ca-824e-644a55d9e473,Buho Spring (Open Main Source),San Isidro,2026-01-19,failed,Included
+f1aa2c6f-885c-44ac-8916-8c87d7005950,259ea0db-81f7-430c-8e5f-4e0ab158272a,Elihan First Tank Reservoir,San Isidro,2026-01-19,failed,Included
+c011541d-3fb0-4d3e-a6b3-3b1865d58648,3ad434a6-33f4-49b9-8306-63683042467a,Elihan Spring (Main Source Intake Box),San Isidro,2026-01-19,failed,Included
+69b2f2bc-293b-4f7e-82e1-b40a52420b05,0af3d847-9c45-4f29-8dd9-90b7f91b777e,Jaylord Jetmatic,San Isidro,2026-01-19,passed,Included
+091ab2c7-30a3-452c-99fb-e58058529e87,3f819962-45e6-4146-bb3b-b558f8d6a42d,Ka Dinoy Spring,San Isidro,2026-01-19,untested,Excluded: untested or unknown
+28226598-6135-4151-be94-9f9f6554a07a,2e2c4818-af0b-4065-9505-dab13e799a55,Ka Eping,San Isidro,2026-01-19,passed,Included
+771c457f-a3bc-4328-9517-238833d69014,d85210dd-b8c1-4b6d-a998-9721154b0c71,Ka Pyohok (Open Main Source),San Isidro,2026-01-19,passed,Included
+044ebf9c-eba1-485c-912e-739395959656,8a9ea8ff-1a5a-40e4-b49c-58f72fa2c70a,Ka Tano Spring (Open Main Source),San Isidro,2026-01-19,failed,Included
+621aa9b5-af5a-400e-9c42-13f61cdbf8b0,d2847906-4f06-4f5b-94d6-605f5983a263,Nano Spring (Open Main Source),San Isidro,2026-01-19,failed,Included
+96780c28-48b1-4f1e-839b-e99b4bbbc85a,86ed1833-4a3c-46e0-9f2d-e13d348926a7,Piyay Spring (Open Main Source),San Isidro,2026-01-19,failed,Included
+5bb41370-70c8-49ba-b5cf-e277c686b1fa,33732d29-3963-4b97-8696-12459d94e14b,Ramon Jetmatic,San Isidro,2026-01-19,passed,Included
+4757a6f3-13ad-4bdf-8f08-dd0635bb6e0f,20dc1eed-3568-4d57-b898-7bb731177116,Steel Tank from Elihan Source,San Isidro,2026-01-19,untested,Excluded: untested or unknown
+b4e8b47b-f61f-4d9c-baa3-457ddf58fa66,acf35449-8f02-4f69-bb4b-7e779d81db0c,Tagima First Steel Tank,San Isidro,2026-01-20,failed,Included
+977de50a-c478-4d5e-9494-cc5696ec2016,bec1ced0-2f54-4efe-949d-c753199976cd,Tagima Spring (Main Source Intake Box),San Isidro,2026-01-19,failed,Included
+b16ede26-8720-4575-a03f-44775b686070,36464354-a869-4eb4-a231-9ee243f16957,Waning Spring,San Isidro,2026-01-19,passed,Included
+ac15893b-cb74-40df-88ef-076b6fae21eb,fb9e5efa-a116-4274-94a6-0325ced79fc8,2. Sampaguita Jetmatic,Tagnipa,2026-01-26,passed,Included
+4045e6c0-5c4d-4505-91f4-d1f8997399c6,946f48f9-f15e-416c-bd7c-4df1ee163fc9,Bombil Jetmatic,Tagnipa,2026-01-26,passed,Included
+2e67fe3e-41e9-4175-94c5-779638c985b9,fdac9923-b203-424e-9ffa-5723a28cddf4,Concrete Reservoir from Cacao Spring,Tagnipa,2026-01-27,failed,Included
+04108c15-9423-4767-b9b2-cda613370912,694f84eb-0124-46b0-8ab1-9ab0c13ff8f7,Lantana Jetmatic,Tagnipa,2026-01-26,failed,Included
+a1d0aca7-5d0c-4df4-bd8d-6b495485c5a4,4695138d-f2fa-4d08-9b0f-40ee9ad950fa,Nawasa Planta,Tagnipa,2026-01-26,failed,Included
+8f0376bd-1a98-4b7c-9254-e6080535bac3,ffa7e284-2fe3-4359-a42b-b6e5859d76bb,Residential Faucet Source:Nawasa,Tagnipa,2026-01-26,passed,Included
+da582dc6-9362-461c-9990-716db2362507,f651e18d-f12a-4a42-ad51-d70117cedf2b,Rosal Jetmatic,Tagnipa,2026-01-26,failed,Included
+422f8f18-66b0-47f6-8d1b-efecf0c59b2b,0fdb004c-f70e-48a8-a4dc-0589c9e9de05,Sambag Jetmatic,Tagnipa,2026-01-26,failed,Included
+edaa70b5-d1b5-4832-bd4d-2d54ee02b07d,9580c683-3b69-426e-ba8e-067d714c759f,Sampaguita Jetmatic,Tagnipa,2026-01-26,passed,Included
+a9e126c1-7c90-4dd3-a956-024ad2c69c77,b2230954-b8ac-4f03-a7a6-0a8fd82bb004,Tubod,Tagnipa,2026-01-27,failed,Included

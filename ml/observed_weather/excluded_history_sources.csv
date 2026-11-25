@@ -1,0 +1,23 @@
+﻿history_id,location_id,source_name,barangay,sample_date,recorded_result,category
+8328dac2-b7a1-4152-9481-c7633dd54a38,471873e4-e12c-4e83-9eb4-dcacc2981ca4,Sandajong Spring Source,Cambooc,2026-01-26,untested,Excluded: untested or unknown
+a4361cfa-e652-46a3-97df-bc9344a6b867,05dd00a9-9db0-4609-83b0-70b235bdd004,New ws1,Combado,2026-11-05,untested,Excluded: untested or unknown
+53b330b1-aa66-4887-b094-eccecfc1bb57,b09dc4e8-44bf-431c-8ba0-569892ce447c,combado 3,Combado,2026-11-05,untested,Excluded: untested or unknown
+e8a5b433-26d3-42bd-8505-6ea649545d8e,e02dc501-f12e-4af7-9da0-ed848eb96641,E. Wsy (1 sample) danao,Hantag,2025-11-26,failed,Excluded: duplicate station-day result
+5ec011c4-e2fb-47ae-8bc6-e6463cd18ad3,ed4c31d8-0525-420f-8822-8e421e68f20d,Wsy(no sample),Hantag,2025-11-26,untested,Excluded: untested or unknown
+51ccf656-a2cc-4d46-bc04-e5c67a1ab490,1105d298-5f6e-4a90-a7a9-805485823e4e,Mauwang reservior (no sample),Malapoc Norte,2025-11-28,untested,Excluded: untested or unknown
+8b3590cf-9b73-4ee5-b7a9-bc39aca62f0b,331ece8b-35c5-4e01-8220-5d817e08a7fe,MS Ka Tidol (1 sample),Malapoc Sur,2025-11-27,untested,Excluded: untested or unknown
+1d2485fd-3d5a-4400-8e6b-ee3bbada9bd4,66a4af5d-eaeb-4a13-834e-9577f2b1904a,MS Malapoc Sur(no sample),Malapoc Sur,2025-11-27,untested,Excluded: untested or unknown
+baaa6ca0-3d42-4a4b-9fee-09b49fb9d1ca,82d11bf5-38b8-4e6a-b95c-a0a0b67eb041,MS Mother tank (1 Sample),Malapoc Sur,2025-11-27,untested,Excluded: untested or unknown
+257103e7-00ab-4794-91b7-17718f8ec298,2ff679a3-19d8-4649-b2b0-40078e8141d7,MS Piggery back Mnhs,Malapoc Sur,2025-11-27,untested,Excluded: untested or unknown
+7ab4b8c6-4c26-4f7b-997f-28478c12af5f,9b0abe51-28b6-47d3-b316-718aad94553f,MS Purok 2 MSNHS (1sample),Malapoc Sur,2025-11-27,untested,Excluded: untested or unknown
+0829b18f-13f1-46be-acc6-0a7a980b701f,8a18443c-dfb1-452a-b982-f20888089095,MS Purok 3 Katugasan (sample),Malapoc Sur,2025-11-27,untested,Excluded: untested or unknown
+ba90f2b4-787e-493b-92ac-781447fa1df8,6db26d96-4053-41e9-bfb3-0b1beda15579,MS Spring Water Purok 2 (1sample),Malapoc Sur,2025-11-27,untested,Excluded: untested or unknown
+213abd10-1ede-4ff2-b338-ffdb1341f70d,0cf019ab-5a7e-4197-af65-a23414c1f73c,MS tank no water (1 SAMPLE),Malapoc Sur,2025-11-27,untested,Excluded: untested or unknown
+9aed4fb8-5393-4703-a72d-7b4b5b8d87e2,c59164e6-c7c7-42ec-b707-72635bdf860b,Ms Malapoc Sur Sandajong Tub (1 SAMPLE),Malapoc Sur,2025-11-27,untested,Excluded: untested or unknown
+36965615-ef8c-4006-b4f1-b4d49bf889ff,b3fd0481-825b-402a-bc93-45c23b52411d,Ms Malapoc Sur Sandajong exist (1 SAMPLE),Malapoc Sur,2025-11-27,untested,Excluded: untested or unknown
+9511dd33-642b-4fee-b6b2-25b3bc24bea5,1d5a07cf-5761-4d7f-8768-42e8b73a6338,Casivera likod sa barangay hall(no sample),Matin-ao,2025-12-03,untested,Excluded: untested or unknown
+4363c207-a205-441a-a7ff-6afc92e7a917,da4e0c4d-8cc8-43b7-8f56-a579f7c8be7c,Marcelo main spring Intect box(no sample),Matin-ao,2025-12-03,untested,Excluded: untested or unknown
+badd77fe-e9a2-4ee1-a7e0-11b79a873500,05fac906-4406-4725-aaa5-7b216f9c1d60,Deep well source purok mahoganu no sample,Rizal,2025-12-10,untested,Excluded: untested or unknown
+505b3524-b654-4d45-9c71-9b0282134397,8aea4ac3-b461-4576-997c-7cdeadf8a634,Purok Mahogani deep well Reservoir Main Source,Rizal,2025-12-10,untested,Excluded: untested or unknown
+091ab2c7-30a3-452c-99fb-e58058529e87,3f819962-45e6-4146-bb3b-b558f8d6a42d,Ka Dinoy Spring,San Isidro,2026-01-19,untested,Excluded: untested or unknown
+4757a6f3-13ad-4bdf-8f08-dd0635bb6e0f,20dc1eed-3568-4d57-b898-7bb731177116,Steel Tank from Elihan Source,San Isidro,2026-01-19,untested,Excluded: untested or unknown

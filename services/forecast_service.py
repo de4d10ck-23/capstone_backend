@@ -22,6 +22,7 @@ from services.hazard_risk_service import (assess_station_hazards, apply_hazard_a
     fetch_hazard_records, load_weights, HAZARD_MODEL_VERSION)
 
 _cached_model_payload: Optional[Dict[str, Any]] = None
+_cached_model_signature = None
 
 # ---------------------------------------------------------------------------
 # Per-station daily push limit (anti-spam)
@@ -71,13 +72,20 @@ def mark_stations_alerted_today(station_ids: List[str]) -> None:
 
 def load_model_payload(force_reload: bool = False) -> Dict[str, Any]:
     """Load or return cached model pipeline and metadata."""
-    global _cached_model_payload
-    if _cached_model_payload is None or force_reload:
+    global _cached_model_payload, _cached_model_signature
+    if not os.path.exists(MODEL_PATH):
+        _cached_model_payload = None
+        _cached_model_signature = None
+        return {}
+    stat = os.stat(MODEL_PATH)
+    signature = (stat.st_mtime_ns, stat.st_size)
+    if _cached_model_payload is None or force_reload or signature != _cached_model_signature:
         if not os.path.exists(MODEL_PATH):
             logger.warning(f"Model file not found at {MODEL_PATH}. Retraining may be needed.")
             return {}
         try:
             _cached_model_payload = joblib.load(MODEL_PATH)
+            _cached_model_signature = signature
             logger.info("Successfully loaded Random Forest model into memory.")
         except Exception as e:
             logger.error(f"Error loading model from {MODEL_PATH}: {e}")
@@ -103,6 +111,11 @@ def get_model_status() -> Dict[str, Any]:
         "features": payload.get("feature_columns", FEATURE_COLUMNS),
         "feature_importance": payload.get("feature_importance", []),
         "test_metrics": payload.get("test_metrics", {}),
+        "model_version": payload.get("model_version"),
+        "activated_at": payload.get("activated_at"),
+        "evaluation_scope": payload.get("evaluation_scope"),
+        "evaluation_threshold": payload.get("decision_threshold", 0.5),
+        "evaluation_caveats": payload.get("evaluation_caveats", []),
         "cross_validation_5fold": metrics.get("cross_validation_5fold", {}),
         "held_out_test_metrics": metrics.get("held_out_test_metrics", {}),
         "total_samples": metrics.get("total_samples", 0),

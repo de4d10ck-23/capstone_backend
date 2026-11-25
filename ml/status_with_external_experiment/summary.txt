@@ -1,0 +1,21 @@
+99 local status records plus external proxy-label experiment
+Local: 99 eligible, 83 training, 16 test.
+External: 254 eligible training records. Classes: {'0': 244, '1': 10}
+Test dates: ['2026-01-26', '2026-01-26']. Classes: {'safe': 8, 'contaminated': 8}
+
+local_only: accuracy=50.00%, recall=0.00%, specificity=100.00%, balanced accuracy=50.00%; TN=8, FP=0, FN=8, TP=0; threshold=0.3, external weight=0
+local_plus_external: accuracy=43.75%, recall=37.50%, specificity=50.00%, balanced accuracy=43.75%; TN=4, FP=4, FN=5, TP=3; threshold=0.3, external weight=0.25
+
+All 99 local labels come directly from current_status; PASSED/FAILED fields and local E. coli fields are not used as training labels.
+External E. coli zero/detected is a proxy, not an established equivalent to local safe/contaminated status.
+This is a mixed-label sensitivity experiment, not a validated pooled safety dataset. Zero E. coli does not certify safety.
+External rows: 244 zero and 10 positive observations after 3 incomplete rows excluded.
+Four prior-day weather predictors only; hazards and laboratory outcomes are not input features.
+Same local chronological test records for both arms; external data are training-only.
+Threshold/depth/class weights/external weights selected using local forward validation before test scoring.
+Small, previously inspected local test set; results are exploratory and need prospective evaluation.
+Local input is the verified saved current-source snapshot, not a fresh database query.
+No production model or database changes. Do not deploy this proxy-label model.
+
+local_only: 83 training (83.84%), 16 testing (16.16%). 200 trees, min leaf 3, seed 42, {'max_depth': 6, 'class_weight': 'balanced'}.
+local_plus_external: 337 training (95.47%), 16 testing (4.53%). 200 trees, min leaf 3, seed 42, {'max_depth': 3, 'class_weight': 'balanced'}.

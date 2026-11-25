@@ -707,15 +707,3 @@ flood_susceptibility_level,landslide_susceptibility_level,rainfall_intensity_mm,
 0,0,42.8,57.4,27.2,82.7,1,0,Moderate Monsoon,Steel Tank from Elihan Source,San Isidro
 0,0,82.5,164.9,25.6,92.7,1,0,Severe Storm Inundation,Steel Tank from Elihan Source,San Isidro
 0,0,90.0,131.5,24.7,96.6,1,1,Severe Storm Inundation,Steel Tank from Elihan Source,San Isidro
-0,0,0.6,2.9,30.0,77.0,1,0,Dry / Normal,gwapo,Combado
-0,0,5.0,5.4,31.8,69.8,1,0,Dry / Normal,gwapo,Combado
-0,0,26.8,51.9,28.2,91.4,1,0,Moderate Monsoon,gwapo,Combado
-0,0,32.3,49.4,27.8,83.0,1,0,Moderate Monsoon,gwapo,Combado
-0,0,99.5,157.4,25.3,93.7,1,1,Severe Storm Inundation,gwapo,Combado
-0,0,73.4,159.3,23.4,95.5,1,0,Severe Storm Inundation,gwapo,Combado
-0,0,1.1,1.4,28.2,67.3,1,0,Dry / Normal,jltt,Combado
-0,0,4.3,6.6,32.8,72.6,1,0,Dry / Normal,jltt,Combado
-0,0,28.1,49.7,26.8,89.1,1,0,Moderate Monsoon,jltt,Combado
-0,0,23.5,40.6,28.1,91.4,1,0,Moderate Monsoon,jltt,Combado
-0,0,122.5,183.5,25.7,95.3,1,1,Severe Storm Inundation,jltt,Combado
-0,0,94.8,145.0,25.1,93.3,1,1,Severe Storm Inundation,jltt,Combado
