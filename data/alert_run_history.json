@@ -1,5 +1,36 @@
 [
   {
+    "ran_at": "2026-11-27T03:29:40.065140+00:00",
+    "triggered_by": "startup_scheduler",
+    "evaluated": 120,
+    "contaminated": 49,
+    "warning": 50,
+    "newly_alerted_stations": 0,
+    "suppressed_duplicates": 49,
+    "notifications": 0,
+    "push_sent": 0,
+    "push_failed": 0,
+    "error": null
+  },
+  {
+    "ran_at": "2026-11-27T03:24:44.427749+00:00",
+    "triggered_by": "startup_scheduler",
+    "evaluated": 120,
+    "contaminated": 49,
+    "warning": 50,
+    "newly_alerted_stations": 0,
+    "suppressed_duplicates": 49,
+    "notifications": 0,
+    "push_sent": 0,
+    "push_failed": 0,
+    "error": null
+  },
+  {
+    "ran_at": "2026-11-27T03:14:30.946282+00:00",
+    "triggered_by": "startup_scheduler",
+    "error": "[Errno 11001] getaddrinfo failed"
+  },
+  {
     "ran_at": "2026-11-27T03:01:54.167362+00:00",
     "triggered_by": "startup_scheduler",
     "evaluated": 120,
@@ -213,45 +244,6 @@
     "evaluated": 120,
     "contaminated": 0,
     "warning": 74,
-    "newly_alerted_stations": 0,
-    "suppressed_duplicates": 0,
-    "notifications": 0,
-    "push_sent": 0,
-    "push_failed": 0,
-    "error": null
-  },
-  {
-    "ran_at": "2026-11-04T22:55:42.346017+00:00",
-    "triggered_by": "startup_scheduler",
-    "evaluated": 119,
-    "contaminated": 0,
-    "warning": 72,
-    "newly_alerted_stations": 0,
-    "suppressed_duplicates": 0,
-    "notifications": 0,
-    "push_sent": 0,
-    "push_failed": 0,
-    "error": null
-  },
-  {
-    "ran_at": "2026-11-04T18:15:35.670771+00:00",
-    "triggered_by": "startup_scheduler",
-    "evaluated": 119,
-    "contaminated": 0,
-    "warning": 78,
-    "newly_alerted_stations": 0,
-    "suppressed_duplicates": 0,
-    "notifications": 0,
-    "push_sent": 0,
-    "push_failed": 0,
-    "error": null
-  },
-  {
-    "ran_at": "2026-11-04T17:55:24.795800+00:00",
-    "triggered_by": "startup_scheduler",
-    "evaluated": 119,
-    "contaminated": 0,
-    "warning": 78,
     "newly_alerted_stations": 0,
     "suppressed_duplicates": 0,
     "notifications": 0,

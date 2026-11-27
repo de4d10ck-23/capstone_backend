@@ -80,11 +80,23 @@ class ActivityLogTests(unittest.TestCase):
         self.assertEqual(self.events[-1]['status_code'], 500)
         self.assertNotIn('private database details', json.dumps(self.events[-1]))
 
-    def test_login_is_not_logged(self):
+    def test_login_is_logged_for_success_and_failure(self):
         self.db.table.return_value.select.return_value.eq.return_value.execute.return_value.data = [{**self.actor, 'password_hash': 'HASH'}]
         with patch('routers.auth.get_supabase', return_value=self.db), patch('routers.auth.verify_password', return_value=True):
             self.assertEqual(self.client.post('/api/auth/login', json={'username': 'resident_one', 'password': 'SECRET'}).status_code, 200)
-        self.assertEqual(self.events, [])
+        self.assertEqual(len(self.events), 1)
+        self.assertEqual(self.events[-1]['action'], 'login')
+        self.assertEqual(self.events[-1]['actor_id'], 'user-123')
+        self.assertEqual(self.events[-1]['actor_username'], 'resident_one')
+        self.assertEqual(self.events[-1]['outcome'], 'success')
+        self.assertNotIn('SECRET', json.dumps(self.events[-1]))
+
+        with patch('routers.auth.get_supabase', return_value=self.db), patch('routers.auth.verify_password', return_value=False):
+            self.assertEqual(self.client.post('/api/auth/login', json={'username': 'resident_one', 'password': 'WRONG'}).status_code, 401)
+        self.assertEqual(self.events[-1]['action'], 'login')
+        self.assertIsNone(self.events[-1]['actor_id'])
+        self.assertEqual(self.events[-1]['attempted_username'], 'resident_one')
+        self.assertEqual(self.events[-1]['outcome'], 'denied')
 
     def test_admin_filters_pagination_validation_and_outage(self):
         self.actor['role'] = 'admin'
@@ -99,11 +111,18 @@ class ActivityLogTests(unittest.TestCase):
             self.assertEqual(response.status_code, 200)
             self.assertEqual(response.json()['total'], 101)
             query.range.assert_called_once_with(25, 49)
-            self.assertNotIn('login', query.in_.call_args.args[1])
+            self.assertIn('login', query.in_.call_args.args[1])
+            self.assertIn('logout', query.in_.call_args.args[1])
             self.assertNotIn('list_activity_logs', query.in_.call_args.args[1])
             response = self.client.get('/api/activity-logs?action=add', headers=self.headers)
             self.assertEqual(response.status_code, 200)
             self.assertTrue(all(audit_service.AUDIT_OPERATIONS[name] == 'add' for name in query.in_.call_args.args[1]))
+            response = self.client.get('/api/activity-logs?action=login', headers=self.headers)
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(query.in_.call_args.args[1], ['login'])
+            response = self.client.get('/api/activity-logs?action=logout', headers=self.headers)
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(query.in_.call_args.args[1], ['logout'])
             query.ilike.assert_called_once_with('actor_username', '*resident\\_one*')
             self.assertEqual(self.client.get('/api/activity-logs?page_size=1000', headers=self.headers).status_code, 422)
             self.assertEqual(self.client.get('/api/activity-logs?start=2026-11-25T00:00:00Z&end=2026-11-24T00:00:00Z', headers=self.headers).status_code, 422)
@@ -112,11 +131,16 @@ class ActivityLogTests(unittest.TestCase):
             self.assertEqual(response.status_code, 503)
             self.assertNotIn('secret', response.text)
 
-    def test_logout_and_public_reads_are_not_logged(self):
+    def test_logout_is_logged_and_public_reads_are_not_logged(self):
         self.assertEqual(self.client.post('/api/auth/logout', headers=self.headers).status_code, 200)
+        self.assertEqual(len(self.events), 1)
+        self.assertEqual(self.events[-1]['action'], 'logout')
+        self.assertEqual(self.events[-1]['actor_id'], 'user-123')
+        self.assertEqual(self.events[-1]['actor_username'], 'resident_one')
+        self.assertEqual(self.events[-1]['outcome'], 'success')
         self.client.get('/api/public-data', headers=self.headers)
         self.client.get('/api/public-data')
-        self.assertEqual(self.events, [])
+        self.assertEqual(len(self.events), 1)
 
     def test_operation_policy_excludes_background_and_preview_actions(self):
         for action in ('preview_report', 'mark_read', 'mark_all_read', 'subscribe_device',

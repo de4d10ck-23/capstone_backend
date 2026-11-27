@@ -29,14 +29,15 @@ def list_activity_logs(
         return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
     if start and end and utc(start) > utc(end):
         raise HTTPException(422, "Start must be before end.")
+    operation_filters = {"add", "update", "delete", "login", "logout"}
     names = [name for name, operation in AUDIT_OPERATIONS.items()
-             if action.strip().lower() not in {"add", "update", "delete"} or operation == action.strip().lower()]
+             if action.strip().lower() not in operation_filters or operation == action.strip().lower()]
     query = get_supabase().table("activity_logs").select("*", count="exact").in_("action", names)
     for column, value in (("actor_id", actor_id), ("actor_role", role), ("outcome", outcome)):
         if value:
             query = query.eq(column, value)
     for column, value in (("actor_username", username), ("action", action)):
-        if value.strip() and not (column == "action" and value.strip().lower() in {"add", "update", "delete"}):
+        if value.strip() and not (column == "action" and value.strip().lower() in operation_filters):
             escaped = value.strip().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
             query = query.ilike(column, f"*{escaped}*")
     if start:

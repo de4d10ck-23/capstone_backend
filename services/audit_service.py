@@ -17,9 +17,11 @@ logger = logging.getLogger(__name__)
 OUTBOX_PATH = Path(os.getenv("AUDIT_OUTBOX_PATH", str(Path(__file__).resolve().parents[1] / "data" / "audit_outbox.sqlite3")))
 
 
-# Explicit business mutations: excludes reads, previews, auth/session traffic,
+# Explicit business mutations and auth events: excludes reads, previews,
 # automatic notification receipts/subscriptions, and forecast refresh jobs.
 AUDIT_OPERATIONS = {
+    'login': 'login',
+    'logout': 'logout',
     **dict.fromkeys((
         'create_user', 'create_water_location', 'create_hazard', 'create_inspection',
         'create_notification', 'submit_resident_report', 'generate_report',
