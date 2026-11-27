@@ -122,7 +122,7 @@ async def update_inspection(
             raise HTTPException(403, "Only a CHU doctor or administrator can assign another inspector.")
         assignee = sb.table("users").select("role,is_active").eq("id", assigned_to).execute()
         if not assignee.data or assignee.data[0].get("role") != "sanitization_inspector" or not assignee.data[0].get("is_active"):
-            raise HTTPException(status_code=400, detail="Choose an active sanitization inspector.")
+            raise HTTPException(status_code=400, detail="Choose an active sanitation inspector.")
 
     update_data = {}
     if status:
