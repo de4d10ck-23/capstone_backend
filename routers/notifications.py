@@ -117,6 +117,61 @@ def _visible_notifications(current_user, barangay=None):
         offset += 500
 
 
+def _visible_notifications_page(current_user, barangay=None, page: int = 1, limit: int = 10):
+    """Fetch only enough rows to serve a single page plus 1 lookahead item for has_next."""
+    sb = get_supabase()
+    start = (page - 1) * limit
+    needed = start + limit + 1
+    chunk_size = max(limit * 3, 30)
+    visible = []
+    offset = 0
+
+    while len(visible) < needed:
+        query = sb.table("notifications").select("*").order("created_at", desc=True).order("id")
+        if current_user and current_user.get("role") in ("barangay_official", "resident") and current_user.get("barangay"):
+            query = query.or_(f"barangay.eq.{current_user['barangay']},barangay.is.null")
+        elif barangay:
+            query = query.or_(f"barangay.eq.{barangay},barangay.is.null")
+        chunk = query.range(offset, offset + chunk_size - 1).execute().data or []
+        for row in chunk:
+            if notification_visible_to(row, current_user):
+                visible.append(row)
+                if len(visible) >= needed:
+                    break
+        if len(chunk) < chunk_size:
+            break
+        offset += chunk_size
+
+    page_rows = visible[start : start + limit]
+    has_next = len(visible) > start + limit
+    return page_rows, has_next
+
+
+def _enrich_page_read_status(rows, user_id):
+    if not rows:
+        return []
+    if not user_id:
+        return [dict(r, is_read=False) for r in rows]
+    ids = [str(r["id"]) for r in rows if r.get("id") is not None]
+    read_ids = set()
+    if ids:
+        try:
+            sb = get_supabase()
+            res = (
+                sb.table("notification_reads")
+                .select("notification_id")
+                .eq("user_id", user_id)
+                .in_("notification_id", ids)
+                .execute()
+                .data
+                or []
+            )
+            read_ids = {str(item["notification_id"]) for item in res}
+        except Exception:
+            logger.exception("Could not load page notification read status")
+    return [dict(r, is_read=str(r.get("id")) in read_ids) for r in rows]
+
+
 @router.get("", include_in_schema=False)
 @router.get("/")
 async def list_notifications(
@@ -126,31 +181,28 @@ async def list_notifications(
     current_user: Annotated[dict | None, Depends(get_optional_user)] = None,
 ):
     """Get notifications for the current user based on their role and barangay, enriched with persistent read status."""
-    raw_data = _visible_notifications(current_user, barangay)
-
-    # Enrich each notification with persistent is_read status
     user_id = current_user.get("id") if current_user else None
+
+    if page is not None or limit is not None:
+        effective_page = page or 1
+        effective_limit = limit or 10
+        page_rows, has_next = _visible_notifications_page(
+            current_user, barangay, page=effective_page, limit=effective_limit
+        )
+        enriched_page = _enrich_page_read_status(page_rows, user_id)
+        return {
+            "success": True,
+            "data": enriched_page,
+            "page": effective_page,
+            "limit": effective_limit,
+            "has_next": has_next,
+            "has_prev": effective_page > 1,
+        }
+
+    raw_data = _visible_notifications(current_user, barangay)
     enriched = enrich_notifications_with_read_status(raw_data, user_id)
     total_count = len(enriched)
     unread_count = sum(1 for n in enriched if not n.get("is_read"))
-
-    if page is not None or limit is not None:
-        effective_limit = limit or 10
-        total_pages = max(1, (total_count + effective_limit - 1) // effective_limit)
-        effective_page = min(page or 1, total_pages)
-        start = (effective_page - 1) * effective_limit
-        end = start + effective_limit
-        return {
-            "success": True,
-            "data": enriched[start:end],
-            "unread_count": unread_count,
-            "total_count": total_count,
-            "page": effective_page,
-            "limit": effective_limit,
-            "total_pages": total_pages,
-            "has_next": effective_page < total_pages,
-            "has_prev": effective_page > 1,
-        }
 
     return {
         "success": True,
