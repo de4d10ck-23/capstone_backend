@@ -305,7 +305,7 @@ async def update_water_location(
                 "message": f"Water source '{st_name}' in Brgy. {target_brgy} has been flagged as CONTAMINATED. Residents are strongly advised to boil water before drinking or use alternative safe stations.",
                 "type": "critical",
                 "barangay": target_brgy,
-                "target_roles": ["resident", "barangay_official"],
+                "target_roles": ["resident"],
                 "created_by": current_user["id"],
             }
             n_res = sb.table("notifications").insert(auto_notif).execute()

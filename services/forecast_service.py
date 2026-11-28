@@ -417,7 +417,7 @@ async def run_barangay_surveillance_and_alert(
                 "message": message,
                 "type": "critical",
                 "barangay": b_name,
-                "target_roles": ["resident", "barangay_official"],
+                "target_roles": ["resident"],
                 "created_by": current_user_id,  # NULL for background runs (FK -> users.id)
             }
             try:

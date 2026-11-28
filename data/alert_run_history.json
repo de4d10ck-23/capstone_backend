@@ -1,5 +1,31 @@
 [
   {
+    "ran_at": "2026-11-28T09:09:53.574928+00:00",
+    "triggered_by": "startup_scheduler",
+    "evaluated": 120,
+    "contaminated": 55,
+    "warning": 29,
+    "newly_alerted_stations": 0,
+    "suppressed_duplicates": 55,
+    "notifications": 0,
+    "push_sent": 0,
+    "push_failed": 0,
+    "error": null
+  },
+  {
+    "ran_at": "2026-11-28T09:08:04.411252+00:00",
+    "triggered_by": "startup_scheduler",
+    "evaluated": 120,
+    "contaminated": 55,
+    "warning": 29,
+    "newly_alerted_stations": 0,
+    "suppressed_duplicates": 55,
+    "notifications": 0,
+    "push_sent": 0,
+    "push_failed": 0,
+    "error": null
+  },
+  {
     "ran_at": "2026-11-28T08:53:03.222022+00:00",
     "triggered_by": "startup_scheduler",
     "evaluated": 120,
@@ -222,32 +248,6 @@
     "suppressed_duplicates": 0,
     "notifications": 3,
     "push_sent": 3,
-    "push_failed": 0,
-    "error": null
-  },
-  {
-    "ran_at": "2026-11-19T12:01:09.960719+00:00",
-    "triggered_by": "scheduled_cron",
-    "evaluated": 120,
-    "contaminated": 0,
-    "warning": 80,
-    "newly_alerted_stations": 0,
-    "suppressed_duplicates": 0,
-    "notifications": 0,
-    "push_sent": 0,
-    "push_failed": 0,
-    "error": null
-  },
-  {
-    "ran_at": "2026-11-19T11:01:06.590777+00:00",
-    "triggered_by": "startup_scheduler",
-    "evaluated": 120,
-    "contaminated": 0,
-    "warning": 80,
-    "newly_alerted_stations": 0,
-    "suppressed_duplicates": 0,
-    "notifications": 0,
-    "push_sent": 0,
     "push_failed": 0,
     "error": null
   }

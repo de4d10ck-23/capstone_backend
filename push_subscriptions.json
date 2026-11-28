@@ -40,5 +40,19 @@
     "user_id": "33274591-a9bb-4d18-a524-8324d78f81c3",
     "barangay": null,
     "updated_at": "2026-11-28T16:45:13.459081"
+  },
+  "https://fcm.googleapis.com/fcm/send/dKNAyavIi84:APA91bGT8zoNX2bcZndal94uxI6et10gKfmsWSjxH6sxhy5t7Qw51CIXLNQNYQXxHCgXOSsGweEjDHeOxzRei16EiS7tneqIKKEkxXtLzNCfAiQqHUM18Gtk269NYaodNnVv9YL0I-te": {
+    "endpoint": "https://fcm.googleapis.com/fcm/send/dKNAyavIi84:APA91bGT8zoNX2bcZndal94uxI6et10gKfmsWSjxH6sxhy5t7Qw51CIXLNQNYQXxHCgXOSsGweEjDHeOxzRei16EiS7tneqIKKEkxXtLzNCfAiQqHUM18Gtk269NYaodNnVv9YL0I-te",
+    "subscription": {
+      "endpoint": "https://fcm.googleapis.com/fcm/send/dKNAyavIi84:APA91bGT8zoNX2bcZndal94uxI6et10gKfmsWSjxH6sxhy5t7Qw51CIXLNQNYQXxHCgXOSsGweEjDHeOxzRei16EiS7tneqIKKEkxXtLzNCfAiQqHUM18Gtk269NYaodNnVv9YL0I-te",
+      "expirationTime": null,
+      "keys": {
+        "p256dh": "BO9VrS3i4isRiTTg3bM4j3Ee5fFeTH7k59Zp9iKDgF5dA_VWPAi9NkrkTrkt5YGR7M_KtZ1buRToH_Rnbh0FmUA",
+        "auth": "o35QsSJ1cw7DzoQNfcSCQg"
+      }
+    },
+    "user_id": "edbceaad-9fec-4c17-9cfb-e4a6893bd776",
+    "barangay": "combado",
+    "updated_at": "2026-11-28T17:09:14.912418"
   }
 }
