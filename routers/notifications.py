@@ -2,7 +2,7 @@ import logging
 from typing import Annotated
 from pydantic import BaseModel
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 
 from core.database import get_supabase
 from core.dependencies import get_current_user, get_optional_user, require_staff
@@ -121,6 +121,8 @@ def _visible_notifications(current_user, barangay=None):
 @router.get("/")
 async def list_notifications(
     barangay: str | None = None,
+    page: Annotated[int | None, Query(ge=1)] = None,
+    limit: Annotated[int | None, Query(ge=1, le=100)] = None,
     current_user: Annotated[dict | None, Depends(get_optional_user)] = None,
 ):
     """Get notifications for the current user based on their role and barangay, enriched with persistent read status."""
@@ -129,13 +131,32 @@ async def list_notifications(
     # Enrich each notification with persistent is_read status
     user_id = current_user.get("id") if current_user else None
     enriched = enrich_notifications_with_read_status(raw_data, user_id)
+    total_count = len(enriched)
     unread_count = sum(1 for n in enriched if not n.get("is_read"))
+
+    if page is not None or limit is not None:
+        effective_limit = limit or 10
+        total_pages = max(1, (total_count + effective_limit - 1) // effective_limit)
+        effective_page = min(page or 1, total_pages)
+        start = (effective_page - 1) * effective_limit
+        end = start + effective_limit
+        return {
+            "success": True,
+            "data": enriched[start:end],
+            "unread_count": unread_count,
+            "total_count": total_count,
+            "page": effective_page,
+            "limit": effective_limit,
+            "total_pages": total_pages,
+            "has_next": effective_page < total_pages,
+            "has_prev": effective_page > 1,
+        }
 
     return {
         "success": True,
         "data": enriched,
         "unread_count": unread_count,
-        "total_count": len(enriched)
+        "total_count": total_count,
     }
 
 
