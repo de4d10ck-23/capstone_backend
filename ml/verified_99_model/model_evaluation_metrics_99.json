@@ -1,0 +1,80 @@
+{
+  "study": "Cleaned 99 Verified Sources Random Forest (594 Scenarios)",
+  "timestamp": "2026-11-29T12:41:43.969704+00:00",
+  "total_samples": 594,
+  "verified_sources": 99,
+  "feature_count": 7,
+  "features": [
+    "flood_susceptibility_level",
+    "landslide_susceptibility_level",
+    "rainfall_intensity_mm",
+    "cumulative_48h_rainfall_mm",
+    "temperature_celsius",
+    "humidity_percent",
+    "source_type_code"
+  ],
+  "train_rows": 475,
+  "test_rows": 119,
+  "evaluation_threshold": 0.7750000000000001,
+  "held_out_test_metrics": {
+    "Random Forest (Proposed Ensemble)": {
+      "accuracy": 0.8571428571428571,
+      "precision": 0.9230769230769231,
+      "recall": 0.8936170212765957,
+      "f1_score": 0.9081081081081082,
+      "specificity": 0.72,
+      "tn": 18,
+      "fp": 7,
+      "fn": 10,
+      "tp": 84,
+      "confusion_matrix": [
+        [
+          18,
+          7
+        ],
+        [
+          10,
+          84
+        ]
+      ]
+    }
+  },
+  "feature_importances": [
+    {
+      "feature": "source_type_code",
+      "importance": 0.2284175732244036,
+      "percentage": 22.84
+    },
+    {
+      "feature": "cumulative_48h_rainfall_mm",
+      "importance": 0.1998523144134801,
+      "percentage": 19.99
+    },
+    {
+      "feature": "humidity_percent",
+      "importance": 0.18110957203106184,
+      "percentage": 18.11
+    },
+    {
+      "feature": "temperature_celsius",
+      "importance": 0.16901843347743098,
+      "percentage": 16.9
+    },
+    {
+      "feature": "rainfall_intensity_mm",
+      "importance": 0.16880116825337493,
+      "percentage": 16.88
+    },
+    {
+      "feature": "landslide_susceptibility_level",
+      "importance": 0.03484205532541501,
+      "percentage": 3.48
+    },
+    {
+      "feature": "flood_susceptibility_level",
+      "importance": 0.01795888327483363,
+      "percentage": 1.8
+    }
+  ],
+  "evaluation_scope": "verified_99_sources_snapshot"
+}

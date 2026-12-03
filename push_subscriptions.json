@@ -27,32 +27,18 @@
     "barangay": null,
     "updated_at": "2026-11-27T11:27:44.710285"
   },
-  "https://fcm.googleapis.com/fcm/send/fQjnP3NpsIw:APA91bHvbiG3i-c9-3eFV8DSoC7Q4Ai_641e2-JyGXP5behyi2CW63nNujKD0KeVmhBAmh91u4RQ3TLJuZQ5G4--89MTMwYQOvVsS_wJrG2iH3YDJuwa3Vc0CYLsehsC6qSUruCeSzFX": {
-    "endpoint": "https://fcm.googleapis.com/fcm/send/fQjnP3NpsIw:APA91bHvbiG3i-c9-3eFV8DSoC7Q4Ai_641e2-JyGXP5behyi2CW63nNujKD0KeVmhBAmh91u4RQ3TLJuZQ5G4--89MTMwYQOvVsS_wJrG2iH3YDJuwa3Vc0CYLsehsC6qSUruCeSzFX",
+  "https://fcm.googleapis.com/fcm/send/fKXMh7CdwkE:APA91bFtsW7xIY09r9vB_bvsApll4gCs0LyFHflmHIla9eWfh65ttlhcgUcyN152ww87xcqAZh2brSVjhE82EguAn_sWqiJ8lhQnEpGZmCCqX87dkiBDC3sS2Pw2qUigwXJmvuKKDp0t": {
+    "endpoint": "https://fcm.googleapis.com/fcm/send/fKXMh7CdwkE:APA91bFtsW7xIY09r9vB_bvsApll4gCs0LyFHflmHIla9eWfh65ttlhcgUcyN152ww87xcqAZh2brSVjhE82EguAn_sWqiJ8lhQnEpGZmCCqX87dkiBDC3sS2Pw2qUigwXJmvuKKDp0t",
     "subscription": {
-      "endpoint": "https://fcm.googleapis.com/fcm/send/fQjnP3NpsIw:APA91bHvbiG3i-c9-3eFV8DSoC7Q4Ai_641e2-JyGXP5behyi2CW63nNujKD0KeVmhBAmh91u4RQ3TLJuZQ5G4--89MTMwYQOvVsS_wJrG2iH3YDJuwa3Vc0CYLsehsC6qSUruCeSzFX",
+      "endpoint": "https://fcm.googleapis.com/fcm/send/fKXMh7CdwkE:APA91bFtsW7xIY09r9vB_bvsApll4gCs0LyFHflmHIla9eWfh65ttlhcgUcyN152ww87xcqAZh2brSVjhE82EguAn_sWqiJ8lhQnEpGZmCCqX87dkiBDC3sS2Pw2qUigwXJmvuKKDp0t",
       "expirationTime": null,
       "keys": {
-        "p256dh": "BMEPi252hQoB8L9zOCJMlMAdkik2T-RibZcrjNU9KtITUUqv0KdQTC-2Qgr0CweZFPjs_XbKoQPICAd43SqqE90",
-        "auth": "zScHpDAn1Bi0bP9s7lTIgQ"
+        "p256dh": "BGhpv9jntxGMVS2-finByLO0gKfSfhrX72NNJPnSNakCIQOG6V0WyjDAPHgjju4Sc9BeAzNZXFyiABAx2PwEeoI",
+        "auth": "SVPPvGGupSKu4MbmNq3QvQ"
       }
     },
-    "user_id": "33274591-a9bb-4d18-a524-8324d78f81c3",
-    "barangay": null,
-    "updated_at": "2026-11-28T16:45:13.459081"
-  },
-  "https://fcm.googleapis.com/fcm/send/dKNAyavIi84:APA91bGT8zoNX2bcZndal94uxI6et10gKfmsWSjxH6sxhy5t7Qw51CIXLNQNYQXxHCgXOSsGweEjDHeOxzRei16EiS7tneqIKKEkxXtLzNCfAiQqHUM18Gtk269NYaodNnVv9YL0I-te": {
-    "endpoint": "https://fcm.googleapis.com/fcm/send/dKNAyavIi84:APA91bGT8zoNX2bcZndal94uxI6et10gKfmsWSjxH6sxhy5t7Qw51CIXLNQNYQXxHCgXOSsGweEjDHeOxzRei16EiS7tneqIKKEkxXtLzNCfAiQqHUM18Gtk269NYaodNnVv9YL0I-te",
-    "subscription": {
-      "endpoint": "https://fcm.googleapis.com/fcm/send/dKNAyavIi84:APA91bGT8zoNX2bcZndal94uxI6et10gKfmsWSjxH6sxhy5t7Qw51CIXLNQNYQXxHCgXOSsGweEjDHeOxzRei16EiS7tneqIKKEkxXtLzNCfAiQqHUM18Gtk269NYaodNnVv9YL0I-te",
-      "expirationTime": null,
-      "keys": {
-        "p256dh": "BO9VrS3i4isRiTTg3bM4j3Ee5fFeTH7k59Zp9iKDgF5dA_VWPAi9NkrkTrkt5YGR7M_KtZ1buRToH_Rnbh0FmUA",
-        "auth": "o35QsSJ1cw7DzoQNfcSCQg"
-      }
-    },
-    "user_id": "33274591-a9bb-4d18-a524-8324d78f81c3",
-    "barangay": null,
-    "updated_at": "2026-11-28T19:11:24.748926"
+    "user_id": "edbceaad-9fec-4c17-9cfb-e4a6893bd776",
+    "barangay": "combado",
+    "updated_at": "2026-12-03T18:28:21.818473"
   }
 }
